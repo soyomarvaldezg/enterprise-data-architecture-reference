@@ -41,9 +41,9 @@ These are **logical boundaries**, not necessarily separate technologies. A zone 
 
 | Zone             | What It Contains                                                                 | Purpose                                                | Key Characteristics                                                                           |
 | ---------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| **Raw**          | Source data, external data, event data, unstructured data                        | Traceability, replay, recovery, reconciliation         | Preserves original values; minimal reinterpretation; still needs metadata and access controls |
-| **Standardized** | Cleansed data, conformed data, master/reference data, business entities          | Consistent enterprise representations                  | Type normalization, field renaming, code mapping, deduplication, identifier standardization   |
-| **Curated**      | Analytics-ready data, dimensional models, aggregated data, reporting datasets    | Organized for defined analytical/business purposes     | Clear grain, documented measures, tested business rules, stable ownership                     |
+| **Raw (as-landed)**          | Source data, external data, event data, unstructured data                        | Traceability, replay, recovery, reconciliation         | Preserves original values; minimal reinterpretation; still needs metadata and access controls |
+| **Standardized (clean & unified)** | Cleansed data, conformed data, master/reference data, business entities          | Consistent enterprise representations                  | Type normalization, field renaming, code mapping, deduplication, identifier standardization   |
+| **Curated (purpose-built)**      | Analytics-ready data, dimensional models, aggregated data, reporting datasets    | Organized for defined analytical/business purposes     | Clear grain, documented measures, tested business rules, stable ownership                     |
 | **Serving Views**| Views, materialized views, authorized views, application-ready data               | Adapted to consumer performance and access requirements | Derived representations, not new authoritative records; may intentionally duplicate data       |
 
 **Relationship to Bronze/Silver/Gold:** There's a rough correspondence (Raw ≈ Bronze, Standardized ≈ Silver, Curated ≈ Gold), but those names aren't universal standards. What matters is the _responsibility_ of each zone, not its label. Serving adds an explicit consumer-optimized layer beyond the traditional three.
@@ -55,6 +55,21 @@ These are **logical boundaries**, not necessarily separate technologies. A zone 
 - An **authorized view** exposes a filtered subset without granting access to the underlying tables. In practice this is how most row-level and column-level security is delivered, because the consumer never touches the base table.
 
 Every warehouse implements these under slightly different names, and some charge differently for them, but the responsibilities are the same. If your curated zone already holds a star schema, the serving layer is where those facts and dimensions become something a consumer can query cheaply and only see what they are allowed to see.
+
+**Naming across architectures.** The zone names in this guide are chosen to describe the *operation* each zone performs; the parentheticals above add the *promise* each zone delivers. Other architectures name the same responsibilities differently, and older internal material (the reference deck in `refer/diagramRef.png`) predates this vocabulary:
+
+| This guide              | Medallion (Databricks branding) | Old reference deck             | Plain language        |
+| ----------------------- | ------------------------------- | ------------------------------ | --------------------- |
+| Raw (as-landed)         | Bronze                          | Raw                            | As it arrived         |
+| Standardized (clean & unified) | Silver                   | Curation                       | Clean & unified       |
+| Curated (purpose-built) | Gold                            | Curation + Consumption (zone)  | Purpose-built         |
+| Serving Views           | (not a medallion stage)         | Consumption (zone) + Delivery  | Delivery & access     |
+| Data Consumption        | (not a storage stage)           | Data Consumption (column)      | The audience          |
+
+Two cautions when translating:
+
+- **Medallion's bronze/silver/gold is vendor naming, not a standard.** It labels colors, not responsibilities; the zone's *job* is what matters. Also note medallion stops at gold — it has no equivalent to the serving layer, which this guide treats as a distinct delivery layer, not a fourth stage.
+- **The old deck's "Consumption" was a storage zone**, but in this guide "Consumption" is the consumer layer (who uses data and how). Reading the old deck with this guide's vocabulary, its Consumption zone maps to *serving*, and its Consumption column maps to *consumption*.
 
 ### 4.2 Data Processing Services — What the Platform Can Do
 

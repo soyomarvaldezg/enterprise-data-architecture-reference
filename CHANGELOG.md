@@ -2,6 +2,20 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.2.0](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/compare/6bbcb14d1ece3b090c21d1703f2d39b4eab24679..v0.2.0) - 2026-12-14
+#### Features
+- (**diagrams**) replace two altitudes with one capability inventory - ([e816c44](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/e816c44dee7aa436fe7b68bb9a67347f174b20a1)) - Omar Valdez
+- generate the inventory from a spec and add a retrieval flow - ([f6397c0](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/f6397c0710f3a70678f93dbaf8a8b284de19a2d7)) - Omar Valdez
+#### Bug fixes
+- (**diagrams**) fill the canvas background after the ML band - ([6bbcb14](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/6bbcb14d1ece3b090c21d1703f2d39b4eab24679)) - Omar Valdez
+#### Documentation
+- (**guide**) map zone vocabulary across architectures - ([7461c97](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/7461c979af8ca2ea1bf51b39b7571ddd27327c48)) - Omar Valdez
+- align the prose with the two-band inventory - ([2bd58b6](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/2bd58b6e6d86b2663c2fb532bb8aa81be9e21c1f)) - Omar Valdez
+#### Tests
+- (**build**) catch a canvas background smaller than the SVG - ([9a01467](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/9a014676cb157562faa4f333872b6751a9b8441b)) - Omar Valdez
+
+- - -
+
 ## [v0.1.0](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/compare/v0.0.0..v0.1.0) - 2026-11-02
 #### Bug fixes
 - (**release**) point the changelog at the repository host - ([cd0387e](https://github.com/soyomarvaldezg/enterprise-data-architecture-reference/commit/cd0387e16fea4c5ea6a3f87b51d5ddc9906608ab)) - Omar Valdez

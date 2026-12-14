@@ -27,6 +27,7 @@ The following are generated, not hand-written:
 
 | Generated | From |
 | --- | --- |
+| `diagrams/dataArchitectureReference.svg` and its PNG | `tools/poster_builder.py` |
 | `diagrams/mlAiOverview.svg`, `diagrams/llmRetrieval.svg` and their PNGs | `tools/diagram_builder.py` |
 | `examples/img/*.svg` and their PNGs | `tools/diagram_builder.py` |
 | `examples/*.md` | `tools/page_builder.py` |
@@ -41,9 +42,10 @@ python3 -m tools.build --write   # regenerate SVGs, PNGs and pages
 its source. Rendering needs [resvg](https://github.com/linebender/resvg); `pngquant` is
 used when available to keep the PNGs small.
 
-The two hand-authored files, `diagrams/dataArchitectureReference.svg` and the guide
-chapters, are edited directly. The inventory diagram is laid out with absolute
-coordinates, so text changes that alter a card's width may need the box widened by hand.
+Only the guide chapters are hand-authored. The inventory comes from the spec in
+`tools/poster_builder.py` — cards, sections, band membership, geometry and colours
+live there — and `diagrams/wordmark.png` is the logo every SVG embeds. Editing the
+SVG by hand makes `--check` fail; change the spec and run `--write` instead.
 
 ## Colour
 
@@ -55,7 +57,8 @@ ink on white. Teal `#08829C` is the brand accent and means one thing only: this 
 on the flow's path in `examples/img/`. Do not colour a card to mean a stage.
 
 The five stage hues are a diagram convention, not brand colours — the ValdezData palette
-stays server, blueprint and fiber.
+stays server, blueprint and fiber. Change them in `tools/poster_builder.py` (inventory)
+and in the `head`/`wash` arguments of `tools/diagram_builder.py` (tool views).
 
 ## Before opening a pull request
 

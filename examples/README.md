@@ -1,6 +1,6 @@
 # Worked Flows
 
-Nine flows traced end to end through the inventory. Each page lists the stages a flow
+Ten flows traced end to end through the inventory. Each page lists the stages a flow
 uses and then the capabilities behind them, so the same flow lands on the same boxes
 twice: once at stage level and once at capability level.
 
@@ -26,6 +26,7 @@ Every flow below uses a different mix of the Storage, Processing and Serving col
 | [Self-service BI on a semantic layer](self-service-bi.md) | Internal Systems | CDC & Replication | Raw, Standardized, Curated, Serving Views, Materialized Views | Data Transformation | Semantic & Metric Layer | Analysts, Business Users |
 | [Secure data sharing with partners](secure-data-sharing.md) | Internal Systems | CDC & Replication, Private Connectivity | Raw, Standardized | Data Validation | Secure Data Sharing | Partners & External |
 | [Retention and audit](compliance-retention.md) | Internal Systems | Batch Transfer | Raw, Archive & Retention | Data Validation | SQL Access | Partners & External |
+| [Retrieval over governed documents](rag-over-documents.md) | Files & Unstructured | Batch Transfer | Raw, Standardized, Curated | Data Transformation | SQL Access, REST & GraphQL APIs | Data Scientists & ML, Applications & Embedded |
 
 ## How to read one
 

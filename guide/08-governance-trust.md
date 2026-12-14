@@ -137,7 +137,7 @@ Getting governance right means:
 
 - [Retention and audit](../examples/compliance-retention.md) — kept for years, provable, then deleted.
 - [Secure data sharing with partners](../examples/secure-data-sharing.md) — replicated, contracted, shared outward with a partner.
-- [Finance reporting from an ERP and CRM](../examples/finance-reporting.md) — batch, ERP and CRM, published as a governed data product.
+- [Retrieval over governed documents](../examples/rag-over-documents.md) — documents become a governed corpus, then embeddings and answers.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.
 

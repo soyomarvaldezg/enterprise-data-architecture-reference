@@ -4,10 +4,11 @@ import html
 import re
 from pathlib import Path
 
+from tools import poster_builder
+
 REPO = Path(__file__).resolve().parents[1]
 DIAG = REPO / "diagrams"
 IMG = REPO / "examples/img"
-DETAILED = DIAG / "dataArchitectureReference.svg"
 
 BG = "#CFDDE6"
 PANEL = "#E6EDF2"
@@ -203,8 +204,7 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
     add(text(w - M, band + 148, footnote_right, MONO, 15, fill=MUTED,
              weight=600, anchor="end", spacing=1.1))
 
-    wordmark = re.search(r'href="(data:image/png;base64,[^"]+)"',
-                         DETAILED.read_text()).group(1)
+    wordmark = poster_builder.wordmark_uri()
     add(f'<image x="{w - M - 380}" y="14" width="380" height="46" '
         f'preserveAspectRatio="xMidYMid meet" href="{wordmark}"/>')
 
@@ -294,7 +294,7 @@ def build_llm_view():
     return build_grid(
         LLM_COLS, title="DATA PLATFORM  ·  LLM AND RETRIEVAL",
         subtitle="FIVE STAGES OF THE RETRIEVAL AND GENERATION CHAIN. EVERY BOX IS OPTIONAL.",
-        right_note="READS THE GOVERNED ZONES",
+        right_note="WORKED FLOW IN examples/",
         footnote="Retrieval and generation sit beside the model tool chain, not inside it.",
         footnote_right="CONTEXT COMES FROM THE GOVERNED ZONES",
         head="#0B7285", wash="#E3F2F4")
@@ -352,7 +352,7 @@ def _is_soft(stripped):
 
 
 def render_detailed(selected):
-    svg = DETAILED.read_text()
+    svg = poster_builder.build_poster()
     lines, cards, _ = parse_cards(svg)
     lookup = {}
     seen = {}
@@ -573,11 +573,31 @@ EXAMPLES = {
             "Workflow & Orchestration",
         ],
     },
+    "rag-over-documents": {
+        "title": "RETRIEVAL OVER GOVERNED DOCUMENTS",
+        "tagline": "documents become a governed corpus, then embeddings and answers",
+        "overview": ["Files & Unstructured", "Batch Transfer", "Raw", "Standardized",
+                     "Curated", "Data Transformation", "SQL Access",
+                     "REST & GraphQL APIs", "Data Scientists & ML",
+                     "Applications & Embedded"],
+        "detailed": [
+            "Files & Documents", "Unstructured Data", "External Files",
+            "Batch", "File Transfer (FTP/SFTP)",
+            "Raw", "Standardized", "Curated",
+            "Data Transformation", "Data Validation",
+            "Published Datasets", "SQL Access", "REST & GraphQL APIs",
+            "Application Teams", "Data Scientists",
+            "Enterprise Catalog", "Data Lineage", "Data Quality", "Data Privacy",
+            "Access Management", "Data Contracts Enforcement",
+            "Observability & Monitoring", "Workflow & Orchestration",
+        ],
+    },
 }
 
 def build_all():
     """Return every generated SVG as {relative path: text}."""
-    out = {"diagrams/mlAiOverview.svg": build_ml_view(),
+    out = {"diagrams/dataArchitectureReference.svg": poster_builder.build_poster(),
+           "diagrams/mlAiOverview.svg": build_ml_view(),
            "diagrams/llmRetrieval.svg": build_llm_view()}
     for slug, spec in EXAMPLES.items():
         out[f"examples/img/{slug}-inventory.svg"] = render_detailed(

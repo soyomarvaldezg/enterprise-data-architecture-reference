@@ -41,7 +41,7 @@ One picture, read left to right: five stage columns and two cross-cutting bands 
 
 Four cross-cutting planes are drawn beneath the stages, grouped into **two bands**: governance & metadata, and platform & control. Metadata is how governance is made real, and access, contracts, orchestration and CI/CD are how the platform is run, so four separate rows only made the picture taller. The fifth plane, the ML tool chain, is not a band at all; it has [its own view](#ml-and-ai-a-second-tool-chain), as does [LLM retrieval](#llm-and-retrieval-a-third-view).
 
-The inventory is hand-authored, [`diagrams/dataArchitectureReference.svg`](diagrams/dataArchitectureReference.svg). The two tool-chain views and every example image are generated from [`tools/diagram_builder.py`](tools/diagram_builder.py); run `python3 -m tools.build --write` after changing it. All of them use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
+Everything is generated: the inventory from [`tools/poster_builder.py`](tools/poster_builder.py), the two tool-chain views and every example image from [`tools/diagram_builder.py`](tools/diagram_builder.py). Run `python3 -m tools.build --write` after changing either, and `--check` fails when a committed SVG no longer matches its spec. All of them use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
 
 ### Which blueprint are you?
 
@@ -51,7 +51,7 @@ The inventory is hand-authored, [`diagrams/dataArchitectureReference.svg`](diagr
 | --- | --- | --- |
 | Modern business intelligence | Reporting, dashboards and ad-hoc SQL, mostly batch | [Finance reporting](examples/finance-reporting.md), [Self-service BI](examples/self-service-bi.md) |
 | Multimodal data processing | Streaming, low latency, diverse data types, operational consumers | [Real-time alerts](examples/realtime-alerts.md), [IoT telemetry](examples/iot-telemetry.md), [Customer 360](examples/customer-360.md) |
-| AI and machine learning | Features, training, deployment and monitoring | [ML and AI features](examples/ml-and-ai.md), then the two tool-chain views below |
+| AI and machine learning | Features, training, retrieval, deployment and monitoring | [ML and AI features](examples/ml-and-ai.md), [Retrieval over governed documents](examples/rag-over-documents.md), then the two tool-chain views below |
 
 The same boxes serve all three. What changes is which ones you paint, and how much of the governance band you can afford to skip on day one.
 
@@ -77,7 +77,7 @@ Do not paint every box. Pick one real data flow, follow it left to right, and ma
 
 Start at the left and work across: agree on the stages first, then name the capabilities along the way.
 
-Nine flows are already traced through it in [Worked Flows](examples/README.md), chosen so that each one uses a different mix of Storage, Processing and Serving, and each listing the stages it touches and the capabilities behind them. Two publish a data product; the others serve through SQL access, APIs, federated access or a sharing grant, and one stores nothing at all. Each flow explains why it is in the catalogue, then lists its stages and capabilities, each capability with a plain-language line and a link to the guide chapter behind it.
+Ten flows are already traced through it in [Worked Flows](examples/README.md), chosen so that each one uses a different mix of Storage, Processing and Serving, and each listing the stages it touches and the capabilities behind them. Two publish a data product; the others serve through SQL access, APIs, federated access or a sharing grant, and one stores nothing at all. Each flow explains why it is in the catalogue, then lists its stages and capabilities, each capability with a plain-language line and a link to the guide chapter behind it.
 
 No single flow uses every box. The inventory is a superset, and each pipeline takes a subset of it.
 
@@ -127,7 +127,7 @@ Each section below explains **what it is**, **when you need it**, **why it matte
 | 8   | [Governance & Trust](guide/08-governance-trust.md)       | Keeping data safe, reliable, compliant — quality, privacy, security, policies   |
 | 9   | [Control Plane](guide/09-control-plane.md)               | Managing the platform — access, enforcement, cost, orchestration                |
 | 10  | [Platform Engineering](guide/10-platform-engineering.md) | Building and maintaining the platform — DevOps, self-service, reliability       |
-| 11  | [Worked Flows](examples/README.md)                       | Nine real flows traced through the architecture — batch, streaming, ML, BI, IoT  |
+| 11  | [Worked Flows](examples/README.md)                       | Ten real flows traced through the architecture — batch, streaming, ML, retrieval, BI, IoT |
 
 ---
 

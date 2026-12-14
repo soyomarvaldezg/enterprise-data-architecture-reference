@@ -4,7 +4,7 @@
 <text x="40" y="56" font-family="Source Code Pro, Menlo, monospace" font-size="34" fill="#2D3141" font-weight="600" text-anchor="start" letter-spacing="0.4">DATA PLATFORM  ·  LLM AND RETRIEVAL</text>
 <rect x="40" y="76" width="1980" height="3" rx="1.5" fill="#08829C"/>
 <text x="40" y="108" font-family="Source Code Pro, Menlo, monospace" font-size="17" fill="#4A5670" font-weight="600" text-anchor="start" letter-spacing="1.2">FIVE STAGES OF THE RETRIEVAL AND GENERATION CHAIN. EVERY BOX IS OPTIONAL.</text>
-<text x="2020" y="108" font-family="Source Code Pro, Menlo, monospace" font-size="15" fill="#4A5670" font-weight="600" text-anchor="end" letter-spacing="1.1">READS THE GOVERNED ZONES</text>
+<text x="2020" y="108" font-family="Source Code Pro, Menlo, monospace" font-size="15" fill="#4A5670" font-weight="600" text-anchor="end" letter-spacing="1.1">WORKED FLOW IN examples/</text>
 <rect x="40" y="132" width="372" height="382" rx="12" ry="12" fill="#E3F2F4" stroke="#CFDDE6" stroke-width="1.8"/>
 <path d="M 52 132 h 348 a 12 12 0 0 1 12 12 v 40 h -372 v -40 a 12 12 0 0 1 12 -12 Z" fill="#0B7285"/>
 <text x="226.0" y="166" font-family="Source Code Pro, Menlo, monospace" font-size="23" fill="#FFFFFF" font-weight="600" text-anchor="middle" letter-spacing="1.4">1 · CONTENT</text>

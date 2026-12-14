@@ -7,7 +7,8 @@
 
 The SVGs in diagrams/ and examples/img/, the example pages, and the
 "Worked Flows That Use This Stage" block in each guide chapter are all
-generated. Hand-edit tools/diagram_builder.py or tools/page_builder.py instead.
+generated. Hand-edit tools/poster_builder.py, tools/diagram_builder.py or
+tools/page_builder.py instead.
 """
 import argparse
 import re
@@ -51,10 +52,6 @@ def validate(out):
         if rel.endswith(".svg"):
             for problem in canvas_problems(text):
                 problems.append(f"{rel}: {problem}")
-    detailed = REPO / "diagrams/dataArchitectureReference.svg"
-    if detailed.exists():
-        for problem in canvas_problems(detailed.read_text()):
-            problems.append(f"diagrams/dataArchitectureReference.svg: {problem}")
     return problems
 
 

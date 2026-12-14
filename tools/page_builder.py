@@ -4,11 +4,12 @@ import re
 from pathlib import Path
 
 from tools import diagram_builder as bd
+from tools import poster_builder as pb
 
 REPO = bd.REPO
 EX = REPO / "examples"
 
-svg = bd.DETAILED.read_text()
+svg = pb.build_poster()
 lines, cards, _ = bd.parse_cards(svg)
 
 coords, groups = {}, {}
@@ -23,43 +24,8 @@ for c in cards:
     coords[f"{key}#{len(groups[key]) - 1}"] = (c["x"], c["y"])
 
 
-BAND = {
-    "Enterprise Catalog": "Metadata & Knowledge",
-    "Data Lineage": "Metadata & Knowledge",
-    "Data Quality": "Governance & Trust",
-    "Data Privacy": "Governance & Trust",
-    "Identity & Authentication": "Governance & Trust",
-    "Policy as Code": "Governance & Trust",
-    "Lifecycle, Retention & Deletion": "Governance & Trust",
-    "Audit & Compliance Reporting": "Governance & Trust",
-    "Data Contracts Enforcement": "Control Plane",
-    "Access Management": "Control Plane",
-    "Workflow & Orchestration": "Control Plane",
-    "CI/CD & DevOps": "Platform Engineering",
-    "Infrastructure as Code & GitOps": "Platform Engineering",
-    "Observability & Monitoring": "Platform Engineering",
-    "Security Engineering": "Platform Engineering",
-    "Cost Management & FinOps Governance": "Platform Engineering",
-}
-
-
-def stage(x):
-    """Which stage column a card sits in, from its position."""
-    if x < 500:
-        return "Data Sources"
-    if x < 1200:
-        return "Integration Plane"
-    if x < 1900:
-        return "Enterprise Platform"
-    if x < 2700:
-        return "Serving & Data Products"
-    return "Data Consumption"
-
-
-# The poster draws two cross-cutting bands; each box inside them still belongs
-# to one chapter, so the worked flows can link the right guide.
-PLANE_OF = {name: BAND.get(name) or stage(x)
-            for name, (x, _y) in coords.items() if "#" not in name}
+PLANE_OF = {name: pb.CARD_PLANE.get(name) or pb.CARD_STAGE[name]
+            for name in coords if "#" not in name}
 
 
 GUIDE = {
@@ -218,6 +184,11 @@ WHY = {
         "It is the only flow where deletion is a feature rather than an accident. Auditors ask for evidence, not assurances.",
         "It exercises the least-used box in the inventory, `Lifecycle, Retention & "
         "Deletion`, which until now was an untested claim.",
+    ],
+    "rag-over-documents": [
+        "It is the first flow whose last mile is generated rather than queried: the answer is written, so the evidence has to be carried with it.",
+        "It forces the difference between the model having read a document and the asker being allowed to read it. Retrieval without entitlements is a leak with a chat interface.",
+        "It shows why curation matters for AI. A retrieval answer is only as good as the governed copy behind it, and lineage is how you answer where that answer came from.",
     ],
 }
 
@@ -387,11 +358,39 @@ PROSE = {
             "your control.",
         ],
     ),
+    "rag-over-documents": dict(
+        title="Retrieval over governed documents",
+        lead=("A retrieval flow. Documents land as files, are conformed and curated into a "
+              "governed corpus, and are embedded and indexed outside the pipeline. At "
+              "question time the application retrieves context, answers, and cites. Nothing "
+              "is fine-tuned: the platform's job is to keep the corpus trustworthy and the "
+              "access rules attached to it."),
+        diagram=("[LLM and retrieval view](../diagrams/llmRetrieval.png) — the tool chain "
+                 "the capabilities below feed."),
+        unused=["Streaming", "CDC & Replication", "Materialized Views", "Data Products",
+                "Federated Data Access", "Partners & External"],
+        notes=[
+            "Raw keeps the original bytes. Chunking and embedding are reproducible only if "
+            "the file that produced them is still there.",
+            "Curated is the governed corpus: one chunking policy, one metadata schema, one "
+            "deletion rule. Chunking differently in every team is how two apps give two "
+            "answers to the same question.",
+            "Data Privacy and Access Management are on the path, not in a footnote. "
+            "Retrieval has to filter by the asker's entitlements, or the answer leaks what "
+            "the document says.",
+            "No data product is published here. The consumer is an application or a "
+            "scientist, and the interface is an API, not a table.",
+        ],
+        followup=("The flow leaves the data stages at SQL Access and REST & GraphQL APIs and "
+                  "continues in the [LLM and retrieval view](../diagrams/llmRetrieval.png): "
+                  "chunking, embeddings, the vector index, context assembly, generation and "
+                  "evaluation."),
+    ),
 }
 
 ORDER = ["finance-reporting", "customer-360", "ml-and-ai", "federated-reporting",
          "realtime-alerts", "iot-telemetry", "self-service-bi", "secure-data-sharing",
-         "compliance-retention"]
+         "compliance-retention", "rag-over-documents"]
 
 
 def page_text(slug):
@@ -453,7 +452,7 @@ def index_text():
     rows = matrix_rows()
     return f"""# Worked Flows
 
-Nine flows traced end to end through the inventory. Each page lists the stages a flow
+Ten flows traced end to end through the inventory. Each page lists the stages a flow
 uses and then the capabilities behind them, so the same flow lands on the same boxes
 twice: once at stage level and once at capability level.
 

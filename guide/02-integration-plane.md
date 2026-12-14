@@ -32,7 +32,7 @@ You wouldn't send a single urgent letter via freight train, and you wouldn't shi
 
 ## What It Does
 
-### 3.1 Ingestion Patterns — When and How We Pick Up Data
+### 2.1 Ingestion Patterns — When and How We Pick Up Data
 
 | Pattern                       | What It Is                                                   | When to Use It                                                 | Trade-offs                                                    |
 | ----------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -43,7 +43,7 @@ You wouldn't send a single urgent letter via freight train, and you wouldn't shi
 | **Request/Response**          | Consumer asks, provider answers synchronously                | Interactive lookups, validation checks                         | Creates temporal coupling; not scalable for bulk distribution |
 | **Event-Driven**              | An event triggers an action downstream                       | Workflow automation, reactive systems, notifications           | Broader architectural style; not the same as event streaming  |
 
-### 3.2 Integration Methods — What Vehicle Moves Data
+### 2.2 Integration Methods — What Vehicle Moves Data
 
 | Method                                | What It Is                                                           | Best For                                                   |
 | ------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------- |
@@ -54,7 +54,7 @@ You wouldn't send a single urgent letter via freight train, and you wouldn't shi
 | **File Transfer (FTP/SFTP)**          | Moving files between systems                                         | Legacy integrations, partner exchanges, bulk exports       |
 | **Data Transfer Services**            | Managed services for moving large datasets                           | Bulk migration, cross-cloud transfers, initial loads       |
 
-### 3.3 Connectivity — What Road Does Data Travel On
+### 2.3 Connectivity — What Road Does Data Travel On
 
 | Connectivity Type                                    | What It Is                                                        | When to Use It                                       |
 | ---------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------------------- |

@@ -10,7 +10,7 @@ A machine-generated flow. Sensors emit small records continuously, a gateway mic
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | IoT Devices | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Micro-batch | [Integration](../guide/02-integration-plane.md) |
@@ -20,6 +20,8 @@ A machine-generated flow. Sensors emit small records continuously, a gateway mic
 | 6 | Processing | Schema Evolution | [Processing](../guide/03-enterprise-platform.md) |
 | 7 | Serving | REST & GraphQL APIs | [Serving](../guide/04-serving-access.md) |
 | 8 | Consumption | Operational Applications | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![IoT telemetry from the factory floor, capability inventory](img/iot-telemetry-inventory.png)
 

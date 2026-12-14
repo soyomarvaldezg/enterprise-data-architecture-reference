@@ -53,7 +53,7 @@ A metric name without its formula, grain, time behavior, filters, and owner is *
 | **Semantic Query APIs**             | Let consumers request data using business concepts, not table names                           | "Revenue by region" instead of "SELECT SUM(amount) FROM fact_orders JOIN dim_geo..."                      |
 | **Metric Calculation & Resolution** | Selects and executes the correct metric definition based on context                           | Resolves which version, dimensions, aggregation method, and source apply                                  |
 
-### 4.3 Access Services — How Consumers Get Data
+### 4.3 Access Services — How Consumers Get Data, and How Results Get Back
 
 | Access Method                | What It Is                                                                 | Best For                                                        | Key Controls Needed                                                             |
 | ---------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |

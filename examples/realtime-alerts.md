@@ -10,7 +10,7 @@ A sub-minute flow. Operational events are consumed continuously, processed in fl
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Events & Streams | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Streaming | [Integration](../guide/02-integration-plane.md) |
@@ -18,6 +18,8 @@ A sub-minute flow. Operational events are consumed continuously, processed in fl
 | 4 | Processing | Stream Processing | [Processing](../guide/03-enterprise-platform.md) |
 | 5 | Serving | REST & GraphQL APIs | [Serving](../guide/04-serving-access.md) |
 | 6 | Consumption | Applications & Embedded | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Real-time alerts from event streams, capability inventory](img/realtime-alerts-inventory.png)
 

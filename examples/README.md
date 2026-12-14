@@ -40,7 +40,7 @@ Start with the flow closest to your own problem, read it top to bottom, then fol
 chapter links for the capabilities you do not have yet.
 
 A data product is **one publish mode among six**, not a mandatory last step. Two of the
-nine flows publish one. The others serve through SQL access, REST and GraphQL APIs,
+ten flows publish one. The others serve through SQL access, a semantic layer, REST and GraphQL APIs,
 federated access, or a sharing grant, because a training job, an alert consumer and a
 partner organisation are different audiences with different contracts. If every flow ended
 in a data product, the diagram would be describing a choke point instead of a choice.
@@ -48,14 +48,15 @@ in a data product, the diagram would be describing a choke point instead of a ch
 An em dash in the matrix is a stage the flow genuinely skips, not a gap in the
 documentation. The federated flow stores nothing, which is the whole point of it.
 
-## Why one picture and a separate ML view
+## Why one picture and two tool-chain views
 
 This follows the shape of the reference architectures published by
 [a16z](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/). They
 publish one unified stack, plus a separate machine learning stack, because the ML tool
-chain is complex and increasingly independent. We keep the ML stack separate and draw the
-data platform once: stages on the surface, capabilities inside them, and a worked flow per
-page that lands on both. One picture to agree on, and the flows to prove it holds.
+chain is complex and increasingly independent. We draw the data platform once — stages on
+the surface, capabilities inside them — and keep the two chains that read it, training and
+retrieval, as their own views. One picture to agree on, and a worked flow per page to
+prove it holds.
 
 ## ML and AI coverage
 

@@ -10,7 +10,7 @@ A slow, boring, legally required flow. Records land once, are held for years und
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Batch Transfer | [Integration](../guide/02-integration-plane.md) |
@@ -19,6 +19,8 @@ A slow, boring, legally required flow. Records land once, are held for years und
 | 5 | Processing | Data Validation | [Processing](../guide/03-enterprise-platform.md) |
 | 6 | Serving | SQL Access | [Serving](../guide/04-serving-access.md) |
 | 7 | Consumption | Partners & External | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Retention and audit, capability inventory](img/compliance-retention-inventory.png)
 
@@ -47,7 +49,7 @@ A slow, boring, legally required flow. Records land once, are held for years und
 
 ## Not used by this flow
 
-Not a judgement: these capabilities are simply not on the path. Streaming, CDC & Replication, Standardized, Curated, Serving, Materialized Views, Data Products, Semantic & Metric Layer, Business Users.
+Not a judgement: these capabilities are simply not on the path. Streaming, CDC & Replication, Standardized, Curated, Serving Views, Materialized Views, Data Products, Semantic & Metric Layer, Business Users.
 
 ## Notes
 

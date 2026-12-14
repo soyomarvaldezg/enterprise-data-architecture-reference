@@ -10,7 +10,7 @@ A boundary flow. Data is replicated from the operational systems, conformed enou
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | CDC & Replication | [Integration](../guide/02-integration-plane.md) |
@@ -20,6 +20,8 @@ A boundary flow. Data is replicated from the operational systems, conformed enou
 | 6 | Processing | Data Validation | [Processing](../guide/03-enterprise-platform.md) |
 | 7 | Serving | Secure Data Sharing | [Serving](../guide/04-serving-access.md) |
 | 8 | Consumption | Partners & External | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Secure data sharing with partners, capability inventory](img/secure-data-sharing-inventory.png)
 

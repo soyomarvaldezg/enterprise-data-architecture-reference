@@ -123,7 +123,7 @@ BANDS = [
         (("Infrastructure as Code", "& GitOps"), "Platform Engineering"),
         (("Observability & Monitoring",), "Platform Engineering"),
         (("Security Engineering",), "Platform Engineering"),
-        (("Cost Management &", "FinOps Governance"), "Platform Engineering"),
+        (("Cost Management &", "FinOps Governance"), "Control Plane"),
     ]),
 ]
 

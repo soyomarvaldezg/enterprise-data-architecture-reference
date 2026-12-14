@@ -10,7 +10,7 @@ A streaming flow. SaaS activity and operational events are captured continuously
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | SaaS & Partners | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Streaming | [Integration](../guide/02-integration-plane.md) |
@@ -20,6 +20,8 @@ A streaming flow. SaaS activity and operational events are captured continuously
 | 6 | Processing | Stream Processing | [Processing](../guide/03-enterprise-platform.md) |
 | 7 | Serving | Data Products | [Serving](../guide/04-serving-access.md) |
 | 8 | Consumption | Applications & Embedded | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Customer 360 from operational systems, capability inventory](img/customer-360-inventory.png)
 
@@ -59,7 +61,7 @@ A streaming flow. SaaS activity and operational events are captured continuously
 
 ## Not used by this flow
 
-Not a judgement: these capabilities are simply not on the path. Batch Transfer, Micro-batch, File Transfer, SQL Access, Business Users, Partners.
+Not a judgement: these capabilities are simply not on the path. Batch Transfer, Micro-batch, File Transfer, SQL Access, Business Users, Public & Third-Party.
 
 ## Notes
 

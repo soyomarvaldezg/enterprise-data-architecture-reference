@@ -35,7 +35,7 @@ Similarly, not every dataset needs to be fully curated. Some consumers need raw 
 
 ## What It Does
 
-### 4.1 Logical Data Zones — Where Data Sits at Different Stages
+### 3.1 Logical Data Zones — Where Data Sits at Different Stages
 
 These are **logical boundaries**, not necessarily separate technologies. A zone can be implemented through schemas, databases, storage prefixes, catalog namespaces, or access-control boundaries.
 
@@ -58,7 +58,7 @@ These are **logical boundaries**, not necessarily separate technologies. A zone 
 
 Every warehouse implements these under slightly different names, and some charge differently for them, but the responsibilities are the same. If your curated zone already holds a star schema, the serving layer is where those facts and dimensions become something a consumer can query cheaply and only see what they are allowed to see.
 
-**Naming across architectures.** The zone names in this guide are chosen to describe the *operation* each zone performs; the parentheticals above add the *promise* each zone delivers. Other architectures name the same responsibilities differently, and older internal material (the reference deck in `refer/diagramRef.png`) predates this vocabulary:
+**Naming across architectures.** The zone names in this guide are chosen to describe the *operation* each zone performs; the parentheticals above add the *promise* each zone delivers. Other architectures name the same responsibilities differently, and older internal material predates this vocabulary:
 
 | This guide              | Medallion (Databricks branding) | Old reference deck             | Plain language        |
 | ----------------------- | ------------------------------- | ------------------------------ | --------------------- |
@@ -73,7 +73,7 @@ Two cautions when translating:
 - **Medallion's bronze/silver/gold is vendor naming, not a standard.** It labels colors, not responsibilities; the zone's *job* is what matters. Also note medallion stops at gold — it has no equivalent to the serving layer, which this guide treats as a distinct delivery layer, not a fourth stage.
 - **The old deck's "Consumption" was a storage zone**, but in this guide "Consumption" is the consumer layer (who uses data and how). Reading the old deck with this guide's vocabulary, its Consumption zone maps to *serving*, and its Consumption column maps to *consumption*.
 
-### 4.2 Data Processing Services — What the Platform Can Do
+### 3.2 Data Processing Services — What the Platform Can Do
 
 | Service                 | What It Does                                  | Example                                                                                  |
 | ----------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -86,7 +86,7 @@ Two cautions when translating:
 | **Schema Evolution**    | Manages structural changes over time          | Adding/removing/renaming fields, changing types, compatibility policies                  |
 | **Data Validation**     | Verifies data satisfies expectations          | Schema checks, required fields, allowed values, business rules, statistical expectations |
 
-### 4.3 Data Provisioning & Serving — Optimized Outputs
+### 3.3 Data Provisioning & Serving — Optimized Outputs
 
 | Provisioning Type      | What It Is                                          | When to Use It                                                                         |
 | ---------------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------- |

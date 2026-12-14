@@ -42,7 +42,7 @@ python3 -m tools.build --write   # regenerate SVGs, PNGs and pages
 its source. Rendering needs [resvg](https://github.com/linebender/resvg); `pngquant` is
 used when available to keep the PNGs small.
 
-Only the guide chapters are hand-authored. The inventory comes from the spec in
+Only the guide chapters, the README and this file are hand-authored. The inventory comes from the spec in
 `tools/poster_builder.py` — cards, sections, band membership, geometry and colours
 live there — and `diagrams/wordmark.png` is the logo every SVG embeds. Editing the
 SVG by hand makes `--check` fail; change the spec and run `--write` instead.

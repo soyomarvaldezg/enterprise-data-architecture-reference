@@ -12,7 +12,7 @@ See also: [LLM and retrieval view](../diagrams/llmRetrieval.png) — the tool ch
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Files & Unstructured | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Batch Transfer | [Integration](../guide/02-integration-plane.md) |
@@ -24,6 +24,8 @@ See also: [LLM and retrieval view](../diagrams/llmRetrieval.png) — the tool ch
 | 8 | Serving | REST & GraphQL APIs | [Serving](../guide/04-serving-access.md) |
 | 9 | Consumption | Data Scientists & ML | [Consumption](../guide/06-consumption.md) |
 | 10 | Consumption | Applications & Embedded | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Retrieval over governed documents, capability inventory](img/rag-over-documents-inventory.png)
 
@@ -64,7 +66,7 @@ Not a judgement: these capabilities are simply not on the path. Streaming, CDC &
 - Raw keeps the original bytes. Chunking and embedding are reproducible only if the file that produced them is still there.
 - Curated is the governed corpus: one chunking policy, one metadata schema, one deletion rule. Chunking differently in every team is how two apps give two answers to the same question.
 - Data Privacy and Access Management are on the path, not in a footnote. Retrieval has to filter by the asker's entitlements, or the answer leaks what the document says.
-- No data product is published here. The consumer is an application or a scientist, and the interface is an API, not a table.
+- The flow reads a governed corpus and publishes nothing of its own: the consumer is an application or a scientist, and the interface is an API, not a table.
 
 ## Where this flow continues
 

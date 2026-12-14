@@ -8,11 +8,11 @@ See also: [ML and AI view](../diagrams/mlAiOverview.png) — the tool chain that
 
 - It proves the platform is not only for reporting. Features come from the same governed zones as BI, which is the cheap part nobody disputes.
 - It forces versioning. A model has to know which version of which dataset it learned from, or a regression is untraceable.
-- It is the flow that shows the second tool chain is not a separate universe: the features come from the same governed zones as BI.
+- It stops where the reference stops, on purpose: the tool chain beyond SQL Access is drawn in the ML view, not repeated here.
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Sources | Files & Unstructured | [Sources](../guide/01-data-sources.md) |
@@ -23,6 +23,8 @@ See also: [ML and AI view](../diagrams/mlAiOverview.png) — the tool chain that
 | 7 | Processing | Data Enrichment | [Processing](../guide/03-enterprise-platform.md) |
 | 8 | Serving | SQL Access | [Serving](../guide/04-serving-access.md) |
 | 9 | Consumption | Data Scientists & ML | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![ML and AI features from governed data, capability inventory](img/ml-and-ai-inventory.png)
 
@@ -62,7 +64,7 @@ Not a judgement: these capabilities are simply not on the path. Streaming, CDC &
 - Files & Documents is on the path, not only tables: a model does not only read tables.
 - Schema Evolution and Data Validation matter more here than in BI: a silent column change becomes a silently wrong model.
 - Data Lineage is not optional. Without it, a regression cannot be traced to the dataset version that caused it.
-- No data product is published here. The consumer is a scientist or a training job reading governed datasets through SQL Access, which is a different publish mode, not a lesser one.
+- The flow reads a published dataset and publishes nothing of its own: the consumer is a scientist or a training job reading through SQL Access, which is a different publish mode, not a lesser one.
 
 ## Where this flow continues
 

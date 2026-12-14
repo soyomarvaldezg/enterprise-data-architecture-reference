@@ -10,7 +10,7 @@ The classic self-service flow. Analysts query a governed model rather than raw t
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | CDC & Replication | [Integration](../guide/02-integration-plane.md) |
@@ -23,6 +23,8 @@ The classic self-service flow. Analysts query a governed model rather than raw t
 | 9 | Serving | Semantic & Metric Layer | [Serving](../guide/04-serving-access.md) |
 | 10 | Consumption | Analysts | [Consumption](../guide/06-consumption.md) |
 | 11 | Consumption | Business Users | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Self-service BI on a semantic layer, capability inventory](img/self-service-bi-inventory.png)
 

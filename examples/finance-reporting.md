@@ -10,7 +10,7 @@ A batch flow. Two operational systems land once a night, conform through the thr
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Batch Transfer | [Integration](../guide/02-integration-plane.md) |
@@ -20,6 +20,8 @@ A batch flow. Two operational systems land once a night, conform through the thr
 | 6 | Processing | Batch Transformation | [Processing](../guide/03-enterprise-platform.md) |
 | 7 | Serving | Data Products | [Serving](../guide/04-serving-access.md) |
 | 8 | Consumption | Business Users | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Finance reporting from an ERP and CRM, capability inventory](img/finance-reporting-inventory.png)
 

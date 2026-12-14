@@ -10,13 +10,15 @@ A query-time flow. Third-party data is read where it already lives, validated ag
 
 ## Stages
 
-| Step | Stage | What it uses | Guide chapter |
+| Step | Stage | Stage-level box | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Public & Third-Party | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | APIs & Connectors | [Integration](../guide/02-integration-plane.md) |
 | 3 | Processing | Data Validation | [Processing](../guide/03-enterprise-platform.md) |
 | 4 | Serving | Federated Data Access | [Serving](../guide/04-serving-access.md) |
 | 5 | Consumption | Analysts | [Consumption](../guide/06-consumption.md) |
+
+Stage-level boxes are the six-stage summary the guides teach; the capability table below names the poster boxes behind each step.
 
 ![Federated reporting without copying data, capability inventory](img/federated-reporting-inventory.png)
 

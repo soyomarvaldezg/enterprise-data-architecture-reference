@@ -28,7 +28,7 @@ One picture for the data platform, and two tool-chain views beside it: machine l
 
 ![Data Platform Reference Architecture](diagrams/dataArchitectureReference.png)
 
-One picture, read left to right: five stage columns and two cross-cutting bands beneath them. It answers both questions at once — **what are the stages, in what order data moves through them, and what has to exist inside each stage.** Every box is optional, and it is deliberately the core set: one box per responsibility rather than one per product feature, with the guide chapters still explaining the longer tail, including the variants the poster folds into a single box.
+One picture, read left to right: five stage columns and two cross-cutting bands beneath them. The guides teach six stages — storage and processing separately, because they are different skills — while the poster draws those two as one column with two sections, because they are usually one platform team. It answers both questions at once — **what are the stages, in what order data moves through them, and what has to exist inside each stage.** Every box is optional, and it is deliberately the core set: one box per responsibility rather than one per product feature, with the guide chapters still explaining the longer tail, including the variants the poster folds into a single box. The guide tables therefore name capabilities the poster does not draw: variants it folds into one box, and responsibilities it leaves to the chapter.
 
 | Stage | Where it sits in the inventory | Guide |
 | --- | --- | --- |
@@ -39,9 +39,9 @@ One picture, read left to right: five stage columns and two cross-cutting bands 
 | 5 · Serving | Serving & Data Products: Business Semantics, Context & Semantic Services, Access Services | [Serving & Access](guide/04-serving-access.md), [Data Products](guide/05-data-products.md) |
 | 6 · Consumption | Data Consumption: Consumers & Channels, Applications, Consumption Patterns | [Consumption](guide/06-consumption.md) |
 
-Four cross-cutting planes are drawn beneath the stages, grouped into **two bands**: governance & metadata, and platform & control. Metadata is how governance is made real, and access, contracts, orchestration and CI/CD are how the platform is run, so four separate rows only made the picture taller. The fifth plane, the ML tool chain, is not a band at all; it has [its own view](#ml-and-ai-a-second-tool-chain), as does [LLM retrieval](#llm-and-retrieval-a-third-view).
+The cross-cutting concerns are drawn as **two bands** beneath the stages, and each band names what it holds. **Governance & metadata** is the catalog, lineage, quality, privacy, contracts, retention and audit that make data trustworthy; **platform & control** is access, identity, orchestration, CI/CD, infrastructure as code, observability, security and cost — how the platform is run. The two tool chains are not bands: the [ML view](#ml-and-ai-a-second-tool-chain) and the [LLM and retrieval view](#llm-and-retrieval-a-third-view) stand beside the inventory and read from it.
 
-Everything is generated: the inventory from [`tools/poster_builder.py`](tools/poster_builder.py), the two tool-chain views and every example image from [`tools/diagram_builder.py`](tools/diagram_builder.py). Run `python3 -m tools.build --write` after changing either, and `--check` fails when a committed SVG no longer matches its spec. All of them use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
+Everything on this page is generated: the inventory from [`tools/poster_builder.py`](tools/poster_builder.py), the two tool-chain views and every example image from [`tools/diagram_builder.py`](tools/diagram_builder.py), and the flow pages from [`tools/page_builder.py`](tools/page_builder.py). Run `python3 -m tools.build --write` after changing any of them, and `--check` fails when a committed diagram or page no longer matches its source. All of them use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
 
 ### Which blueprint are you?
 
@@ -57,7 +57,7 @@ The same boxes serve all three. What changes is which ones you paint, and how mu
 
 ### ML and AI: a second tool chain
 
-![Data Platform ML and AI overview](diagrams/mlAiOverview.png)
+![Data Platform ML and AI view](diagrams/mlAiOverview.png)
 
 Machine learning is not another stage of the data pipeline. It reads from the same governed zones and then goes its own way: features, training, deployment, monitoring. Five stages, and the same cross-cutting planes apply to all of them.
 

@@ -27,7 +27,7 @@ A library doesn't force the casual reader to navigate the archival catalog syste
 
 ## What It Does
 
-### 7.1 Consumers — Who Uses Data
+### 6.1 Consumers — Who Uses Data
 
 | Consumer Type         | Typical Needs                                                                                                                  | Access Patterns                                                                     |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
@@ -36,8 +36,9 @@ A library doesn't force the casual reader to navigate the archival catalog syste
 | **Data Scientists**   | Historical data, detailed features, experimentation environments, controlled sensitive data access, reproducible training data | Feature stores, sandbox environments, batch exports, point-in-time correct datasets |
 | **ML Engineers**      | Production-grade interfaces, consistent training/serving data, low latency where needed, versioned inputs, monitoring          | APIs, feature stores, streaming endpoints, model serving infrastructure             |
 | **Application Teams** | Operational data through APIs, events, search indexes, shared datasets with strong availability/latency commitments            | REST/GraphQL APIs, event streams, search indexes, materialized views                |
+| **Partners**          | Contracted external organisations consuming governed data                                                                       | Secure sharing, APIs, sharing grants, contracts                                    |
 
-### 7.2 Applications — Systems That Consume Data
+### 6.2 Applications — Systems That Consume Data
 
 | Application Type             | Examples                                                                         | Key Requirements                                                    |
 | ---------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
@@ -47,16 +48,15 @@ A library doesn't force the casual reader to navigate the archival catalog syste
 | **Partner Applications**     | Business partner systems consuming governed enterprise data                      | Secure sharing, clear data scope, usage restrictions, audit logging |
 | **Third-Party Applications** | Externally managed products receiving data                                       | API contracts, rate limiting, versioning, deprecation policies      |
 
-### 7.3 Channels — How Data Reaches Consumers
+### 6.3 Channels — How Data Reaches Consumers
 
 | Channel                | What It Is                                                         | Considerations                                                 |
 | ---------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------- |
 | **APIs**               | Programmatic interfaces for controlled access                      | Authentication, rate limiting, versioning, pagination          |
-| **Partners**           | Formal business-to-business distribution                           | Contracts, data scope, allowed purpose, expiration, revocation |
 | **Public Data**        | Intentionally published for unrestricted/broadly permitted use     | Still needs ownership, licensing, versioning, privacy review   |
 | **External Consumers** | Customers, regulators, vendors, researchers outside the enterprise | Security boundaries, compliance requirements, audit trails     |
 
-### 7.4 Consumption Patterns — What People Do With Data
+### 6.4 Consumption Patterns — What People Do With Data
 
 | Pattern                               | Description                                                                                    | Example Use Cases                                              |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |

@@ -152,7 +152,7 @@ WHY = {
     "ml-and-ai": [
         "It proves the platform is not only for reporting. Features come from the same governed zones as BI, which is the cheap part nobody disputes.",
         "It forces versioning. A model has to know which version of which dataset it learned from, or a regression is untraceable.",
-        "It is the flow that shows the second tool chain is not a separate universe: the features come from the same governed zones as BI.",
+        "It stops where the reference stops, on purpose: the tool chain beyond SQL Access is drawn in the ML view, not repeated here.",
     ],
     "federated-reporting": [
         "It is the counter-example to every land-everything platform. Some data should never be copied: small, regulated, or changing faster than your pipeline runs.",
@@ -217,7 +217,7 @@ PROSE = {
               "embedded product inside operational applications. Correctness within "
               "minutes matters more than completeness within a day."),
         unused=["Batch Transfer", "Micro-batch", "File Transfer", "SQL Access",
-                "Business Users", "Partners"],
+                "Business Users", "Public & Third-Party"],
         notes=[
             "Streaming and CDC replace batch transfer; the storage zones stay the same, "
             "which is the point of keeping ingestion separate from storage.",
@@ -244,9 +244,9 @@ PROSE = {
             "column change becomes a silently wrong model.",
             "Data Lineage is not optional. Without it, a regression cannot be traced to the "
             "dataset version that caused it.",
-            "No data product is published here. The consumer is a scientist or a training "
-            "job reading governed datasets through SQL Access, which is a different publish "
-            "mode, not a lesser one.",
+            "The flow reads a published dataset and publishes nothing of its own: the consumer "
+            "is a scientist or a training job reading through SQL Access, which is a "
+            "different publish mode, not a lesser one.",
         ],
         followup=("The flow leaves the six data stages at SQL Access. The tool chain it "
                   "feeds, from feature store to drift, is not a band in the inventory: "
@@ -294,7 +294,7 @@ PROSE = {
               "and must eventually be deleted with proof. Nothing here is fast, and "
               "that is the point."),
         unused=["Streaming", "CDC & Replication", "Standardized", "Curated",
-                "Serving", "Materialized Views", "Data Products",
+                "Serving Views", "Materialized Views", "Data Products",
                 "Semantic & Metric Layer", "Business Users"],
         notes=[
             "Only Raw is used before the archive. Standardizing seven-year-old data for "
@@ -378,8 +378,8 @@ PROSE = {
             "Data Privacy and Access Management are on the path, not in a footnote. "
             "Retrieval has to filter by the asker's entitlements, or the answer leaks what "
             "the document says.",
-            "No data product is published here. The consumer is an application or a "
-            "scientist, and the interface is an API, not a table.",
+            "The flow reads a governed corpus and publishes nothing of its own: the consumer "
+            "is an application or a scientist, and the interface is an API, not a table.",
         ],
         followup=("The flow leaves the data stages at SQL Access and REST & GraphQL APIs and "
                   "continues in the [LLM and retrieval view](../diagrams/llmRetrieval.png): "
@@ -415,8 +415,10 @@ def page_text(slug):
     body += ["## Why this flow is in the catalogue", ""]
     body += [f"- {w}" for w in WHY[slug]]
     body += ["", "## Stages", "",
-             "| Step | Stage | What it uses | Guide chapter |",
+             "| Step | Stage | Stage-level box | Guide chapter |",
              "| --- | --- | --- | --- |", *stage_rows, "",
+             "Stage-level boxes are the six-stage summary the guides teach; the "
+             "capability table below names the poster boxes behind each step.", "",
              f"![{p['title']}, capability inventory](img/{slug}-inventory.png)", "",
              "## Capabilities", "",
              "| Step | Capability | Plane | In plain terms |",
@@ -483,7 +485,7 @@ Start with the flow closest to your own problem, read it top to bottom, then fol
 chapter links for the capabilities you do not have yet.
 
 A data product is **one publish mode among six**, not a mandatory last step. Two of the
-nine flows publish one. The others serve through SQL access, REST and GraphQL APIs,
+ten flows publish one. The others serve through SQL access, a semantic layer, REST and GraphQL APIs,
 federated access, or a sharing grant, because a training job, an alert consumer and a
 partner organisation are different audiences with different contracts. If every flow ended
 in a data product, the diagram would be describing a choke point instead of a choice.
@@ -491,14 +493,15 @@ in a data product, the diagram would be describing a choke point instead of a ch
 An em dash in the matrix is a stage the flow genuinely skips, not a gap in the
 documentation. The federated flow stores nothing, which is the whole point of it.
 
-## Why one picture and a separate ML view
+## Why one picture and two tool-chain views
 
 This follows the shape of the reference architectures published by
 [a16z](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/). They
 publish one unified stack, plus a separate machine learning stack, because the ML tool
-chain is complex and increasingly independent. We keep the ML stack separate and draw the
-data platform once: stages on the surface, capabilities inside them, and a worked flow per
-page that lands on both. One picture to agree on, and the flows to prove it holds.
+chain is complex and increasingly independent. We draw the data platform once — stages on
+the surface, capabilities inside them — and keep the two chains that read it, training and
+retrieval, as their own views. One picture to agree on, and a worked flow per page to
+prove it holds.
 
 ## ML and AI coverage
 

@@ -1,4 +1,4 @@
-# 4. Serving & Access Plane
+# 4. Serving & Access
 
 ## In Plain Language
 
@@ -55,15 +55,18 @@ A metric name without its formula, grain, time behavior, filters, and owner is *
 
 ### 4.3 Access Services — How Consumers Get Data
 
-| Access Method             | What It Is                                                                 | Best For                                                        | Key Controls Needed                                                             |
-| ------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| **SQL Access**            | Direct query access for analysts, engineers, BI tools                      | Ad-hoc exploration, complex analysis                            | Authentication, authorization, row/column-level security, masking, query quotas |
-| **REST APIs**             | Resource-oriented HTTP interfaces                                          | Operational applications, controlled external access            | Versioning, rate limiting, pagination, error contracts, deprecation policies    |
-| **GraphQL APIs**          | Typed schema letting consumers request specific fields                     | Reducing over-fetching when consumers need varied subsets       | Query complexity limits, authorization, performance controls                    |
-| **Data Virtualization**   | Logical view across systems without physically moving data                 | Reducing copying when real-time cross-system queries are needed | Source latency awareness, query-cost management, security complexity            |
-| **Secure Data Sharing**   | Governed access without distributing uncontrolled copies (platform-native) | Internal or external sharing with revocation and audit          | Provider/consumer scope, allowed purpose, expiration, audit requirements        |
-| **Data Exchange**         | Controlled environment for publishing and discovering/subscribing to data  | Internal or external data marketplace scenarios                 | Discovery, subscription management, usage tracking                              |
-| **Federated Data Access** | Consistent access model across independently managed systems/domains       | Multi-domain or multi-organization environments                 | Coordinated policies, identity, discovery conventions                           |
+| Access Method                | What It Is                                                                 | Best For                                                        | Key Controls Needed                                                             |
+| ---------------------------- | -------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **SQL Access**               | Direct query access for analysts, engineers, BI tools                      | Ad-hoc exploration, complex analysis                            | Authentication, authorization, row/column-level security, masking, query quotas |
+| **REST APIs**                | Resource-oriented HTTP interfaces                                          | Operational applications, controlled external access            | Versioning, rate limiting, pagination, error contracts, deprecation policies    |
+| **GraphQL APIs**             | Typed schema letting consumers request specific fields                     | Reducing over-fetching when consumers need varied subsets       | Query complexity limits, authorization, performance controls                    |
+| **Data Virtualization**      | Logical view across systems without physically moving data                 | Reducing copying when real-time cross-system queries are needed | Source latency awareness, query-cost management, security complexity            |
+| **Secure Data Sharing**      | Governed access without distributing uncontrolled copies (platform-native) | Internal or external sharing with revocation and audit          | Provider/consumer scope, allowed purpose, expiration, audit requirements        |
+| **Data Exchange**            | Controlled environment for publishing and discovering/subscribing to data  | Internal or external data marketplace scenarios                 | Discovery, subscription management, usage tracking                              |
+| **Federated Data Access**    | Consistent access model across independently managed systems/domains       | Multi-domain or multi-organization environments                 | Coordinated policies, identity, discovery conventions                           |
+| **Activation & Reverse ETL** | Pushes governed results back into the systems that run the business        | Syncing a segment to the CRM, a churn flag to support           | Delivery contract, idempotent upserts, PII handling                             |
+
+REST and GraphQL are two shapes of one responsibility — an application-facing interface — so the inventory draws them as a single box, `REST & GraphQL APIs`. Pick the shape your consumer can actually call; GraphQL pays off when consumers need varied subsets, REST when they need a stable resource.
 
 ---
 
@@ -98,19 +101,20 @@ Getting it right means:
 
 ## Key Terms
 
-| Term                      | Simple Definition                                                                              |
-| ------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Business Semantics**    | The agreed-upon meaning of business terms, metrics, and rules                                  |
-| **Semantic Model**        | A layer connecting physical data structures to business concepts                               |
-| **Ontology**              | A formal model of business concepts and their relationships (beyond just definitions)          |
-| **Metric Model**          | A reusable, executable definition of a measure with its valid dimensions and aggregation rules |
-| **Dimension**             | A perspective through which metrics can be analyzed (customer, product, time, geography)       |
-| **Hierarchy**             | Levels within a dimension defining valid aggregation paths (Country → Region → City)           |
-| **Data Virtualization**   | Querying data across systems without physically copying it                                     |
-| **Federation**            | Coordinated access across independently managed systems or domains                             |
-| **Row-Level Security**    | Restricting which rows a user can see based on their attributes                                |
-| **Column-Level Security** | Restricting which columns/fields a user can see                                                |
-| **Semantic Query API**    | An interface letting consumers request data using business concepts instead of table names     |
+| Term                      | Simple Definition                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Business Semantics**    | The agreed-upon meaning of business terms, metrics, and rules                                   |
+| **Semantic Model**        | A layer connecting physical data structures to business concepts                                |
+| **Ontology**              | A formal model of business concepts and their relationships (beyond just definitions)           |
+| **Metric Model**          | A reusable, executable definition of a measure with its valid dimensions and aggregation rules  |
+| **Dimension**             | A perspective through which metrics can be analyzed (customer, product, time, geography)        |
+| **Hierarchy**             | Levels within a dimension defining valid aggregation paths (Country → Region → City)            |
+| **Data Virtualization**   | Querying data across systems without physically copying it                                      |
+| **Federation**            | Coordinated access across independently managed systems or domains                              |
+| **Reverse ETL**           | Pushing a governed result from the platform back into an operational system (CRM, ERP, support) |
+| **Row-Level Security**    | Restricting which rows a user can see based on their attributes                                 |
+| **Column-Level Security** | Restricting which columns/fields a user can see                                                 |
+| **Semantic Query API**    | An interface letting consumers request data using business concepts instead of table names      |
 
 ---
 

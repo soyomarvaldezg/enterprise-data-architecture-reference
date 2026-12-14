@@ -2,8 +2,6 @@
 
 A sub-minute flow. Operational events are consumed continuously, processed in flight, and pushed back into the application that has to act on them. There is no report and no analyst in the loop.
 
-![Real-time alerts from event streams, six stages](img/realtime-alerts-overview.png)
-
 ## Why this flow is in the catalogue
 
 - It compresses the pipeline into seconds and shows what falls away under that constraint: raw landing, batch transformation, reports, analysts.
@@ -12,7 +10,7 @@ A sub-minute flow. Operational events are consumed continuously, processed in fl
 
 ## Stages
 
-| Step | Stage | Box | Guide chapter |
+| Step | Stage | What it uses | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Events & Streams | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Streaming | [Integration](../guide/02-integration-plane.md) |
@@ -36,14 +34,13 @@ A sub-minute flow. Operational events are consumed continuously, processed in fl
 | 7 | Stream Processing | [Enterprise Platform](../guide/03-enterprise-platform.md) | Reshape data as it flows, before it lands. |
 | 8 | Event Processing | [Enterprise Platform](../guide/03-enterprise-platform.md) | React to a single event while it is in flight. |
 | 9 | Data Enrichment | [Enterprise Platform](../guide/03-enterprise-platform.md) | Add context from other data before anyone uses it. |
-| 10 | REST APIs | [Serving & Data Products](../guide/04-serving-access.md) | A simple request-and-response interface for applications. |
-| 11 | GraphQL APIs | [Serving & Data Products](../guide/04-serving-access.md) | A query interface where the client asks for exactly the fields it wants. |
-| 12 | Application Teams | [Data Consumption](../guide/06-consumption.md) | Engineers building software on the platform. |
-| 13 | Operational Applications | [Data Consumption](../guide/06-consumption.md) | The systems running the business, now fed by the platform. |
-| 14 | Embedded Analytics (in-app) | [Data Consumption](../guide/06-consumption.md) | Charts shown inside another product's screens. |
-| 15 | Data Contracts Enforcement | [Control Plane](../guide/09-control-plane.md) | Fail loudly, at the producer, when the promise is broken. |
-| 16 | Observability & Monitoring | [Platform Engineering](../guide/10-platform-engineering.md) | Noticing when something is broken, slow or late. |
-| 17 | Workflow & Orchestration | [Control Plane](../guide/09-control-plane.md) | Deciding what runs when, in what order, and what to do on failure. |
+| 10 | REST & GraphQL APIs | [Serving & Data Products](../guide/04-serving-access.md) | Request-and-response interfaces for applications, SQL-shaped or field-shaped. |
+| 11 | Application Teams | [Data Consumption](../guide/06-consumption.md) | Engineers building software on the platform. |
+| 12 | Operational Applications | [Data Consumption](../guide/06-consumption.md) | The systems running the business, now fed by the platform. |
+| 13 | Embedded Analytics | [Data Consumption](../guide/06-consumption.md) | Charts shown inside another product's screens. |
+| 14 | Data Contracts Enforcement | [Control Plane](../guide/09-control-plane.md) | Fail loudly, at the producer, when the promise is broken. |
+| 15 | Observability & Monitoring | [Platform Engineering](../guide/10-platform-engineering.md) | Noticing when something is broken, slow or late. |
+| 16 | Workflow & Orchestration | [Control Plane](../guide/09-control-plane.md) | Deciding what runs when, in what order, and what to do on failure. |
 
 ## Not used by this flow
 

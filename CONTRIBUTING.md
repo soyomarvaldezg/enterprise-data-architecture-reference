@@ -27,7 +27,7 @@ The following are generated, not hand-written:
 
 | Generated | From |
 | --- | --- |
-| `diagrams/dataArchitectureOverview.svg`, `diagrams/mlAiOverview.svg` and their PNGs | `tools/diagram_builder.py` |
+| `diagrams/mlAiOverview.svg`, `diagrams/llmRetrieval.svg` and their PNGs | `tools/diagram_builder.py` |
 | `examples/img/*.svg` and their PNGs | `tools/diagram_builder.py` |
 | `examples/*.md` | `tools/page_builder.py` |
 | the "Worked Flows That Use This Stage" block in each guide chapter | `tools/page_builder.py` |
@@ -44,6 +44,18 @@ used when available to keep the PNGs small.
 The two hand-authored files, `diagrams/dataArchitectureReference.svg` and the guide
 chapters, are edited directly. The inventory diagram is laid out with absolute
 coordinates, so text changes that alter a card's width may need the box widened by hand.
+
+## Colour
+
+One hue per phase, the same values the yoruma maps use for this architecture: gray for
+sources, blue for integration, green for storage, lime for serving, orange for
+consumption; indigo for the governance & metadata band and charcoal for platform &
+control. Header bars use the darker shade, panel washes the pale one, and card text stays
+ink on white. Teal `#08829C` is the brand accent and means one thing only: this card is
+on the flow's path in `examples/img/`. Do not colour a card to mean a stage.
+
+The five stage hues are a diagram convention, not brand colours — the ValdezData palette
+stays server, blueprint and fiber.
 
 ## Before opening a pull request
 

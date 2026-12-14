@@ -1,4 +1,4 @@
-# 8. Governance & Trust Plane
+# 8. Governance & Trust
 
 ## In Plain Language
 
@@ -135,8 +135,8 @@ Getting governance right means:
 
 ## Worked Flows That Use This Stage
 
-- [Secure data sharing with partners](../examples/secure-data-sharing.md) — replicated, contracted, shared outward with a partner.
 - [Retention and audit](../examples/compliance-retention.md) — kept for years, provable, then deleted.
+- [Secure data sharing with partners](../examples/secure-data-sharing.md) — replicated, contracted, shared outward with a partner.
 - [Finance reporting from an ERP and CRM](../examples/finance-reporting.md) — batch, ERP and CRM, published as a governed data product.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.

@@ -1,4 +1,4 @@
-# 3. Enterprise Data Platform
+# 3. Enterprise Platform
 
 ## In Plain Language
 
@@ -48,6 +48,8 @@ These are **logical boundaries**, not necessarily separate technologies. A zone 
 
 **Relationship to Bronze/Silver/Gold:** There's a rough correspondence (Raw ≈ Bronze, Standardized ≈ Silver, Curated ≈ Gold), but those names aren't universal standards. What matters is the _responsibility_ of each zone, not its label. Serving adds an explicit consumer-optimized layer beyond the traditional three.
 
+**Open table formats.** The zones above are logical; what makes them cheap to keep is usually an open table format — Delta Lake, Apache Iceberg or Apache Hudi — sitting on object storage. A table format is the upgrade that turns a pile of files into a table: ACID commits, schema evolution, time travel and partition pruning, so several engines can read the same governed copy instead of each team exporting its own. It is an implementation choice, not a zone: the same format can hold raw, standardized and curated tables, and the responsibility boundaries do not move when you adopt one.
+
 **What actually lives in the serving layer.** Bronze/silver/gold usually ends with facts and dimensions in curated (gold), and that is where the modelling stops. Serving is not a fourth medallion stage; it is the delivery layer built on top of gold, and what sits in it is views:
 
 - A **logical view** is a saved query. It costs nothing to store and is evaluated every time someone reads it.
@@ -80,6 +82,7 @@ Two cautions when translating:
 | **Stream Processing**   | Continuously transforms unbounded data        | Windowed aggregations, stateful joins, deduplication, sessionization                     |
 | **Event Processing**    | Interprets and reacts to events               | Pattern detection, alert generation, workflow triggering, complex-event processing       |
 | **Data Enrichment**     | Adds context from another source              | Adding customer segment, mapping product hierarchy, currency conversion                  |
+| **Entity Resolution**   | Decides which records describe the same thing | Matching one customer across CRM, billing and support; deduplicating suppliers           |
 | **Schema Evolution**    | Manages structural changes over time          | Adding/removing/renaming fields, changing types, compatibility policies                  |
 | **Data Validation**     | Verifies data satisfies expectations          | Schema checks, required fields, allowed values, business rules, statistical expectations |
 
@@ -153,9 +156,9 @@ You're working in the enterprise platform whenever you:
 
 ## Worked Flows That Use This Stage
 
+- [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
 - [ML and AI features from governed data](../examples/ml-and-ai.md) — batch features for models, stopping where the reference stops.
 - [Finance reporting from an ERP and CRM](../examples/finance-reporting.md) — batch, ERP and CRM, published as a governed data product.
-- [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.
 

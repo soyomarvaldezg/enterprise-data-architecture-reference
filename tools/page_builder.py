@@ -23,12 +23,28 @@ for c in cards:
     coords[f"{key}#{len(groups[key]) - 1}"] = (c["x"], c["y"])
 
 
-def plane(x, y):
-    """Which cross-cutting plane or column a card belongs to, from its position."""
-    if y >= 1400:
-        return {1502: "Metadata & Knowledge", 1660: "Governance & Trust",
-                1818: "Control Plane", 1976: "Platform Engineering",
-                2134: "ML & AI"}[int(y)]
+BAND = {
+    "Enterprise Catalog": "Metadata & Knowledge",
+    "Data Lineage": "Metadata & Knowledge",
+    "Data Quality": "Governance & Trust",
+    "Data Privacy": "Governance & Trust",
+    "Identity & Authentication": "Governance & Trust",
+    "Policy as Code": "Governance & Trust",
+    "Lifecycle, Retention & Deletion": "Governance & Trust",
+    "Audit & Compliance Reporting": "Governance & Trust",
+    "Data Contracts Enforcement": "Control Plane",
+    "Access Management": "Control Plane",
+    "Workflow & Orchestration": "Control Plane",
+    "CI/CD & DevOps": "Platform Engineering",
+    "Infrastructure as Code & GitOps": "Platform Engineering",
+    "Observability & Monitoring": "Platform Engineering",
+    "Security Engineering": "Platform Engineering",
+    "Cost Management & FinOps Governance": "Platform Engineering",
+}
+
+
+def stage(x):
+    """Which stage column a card sits in, from its position."""
     if x < 500:
         return "Data Sources"
     if x < 1200:
@@ -38,6 +54,12 @@ def plane(x, y):
     if x < 2700:
         return "Serving & Data Products"
     return "Data Consumption"
+
+
+# The poster draws two cross-cutting bands; each box inside them still belongs
+# to one chapter, so the worked flows can link the right guide.
+PLANE_OF = {name: BAND.get(name) or stage(x)
+            for name, (x, _y) in coords.items() if "#" not in name}
 
 
 GUIDE = {
@@ -50,7 +72,6 @@ GUIDE = {
     "Governance & Trust": "../guide/08-governance-trust.md",
     "Control Plane": "../guide/09-control-plane.md",
     "Platform Engineering": "../guide/10-platform-engineering.md",
-    "ML & AI": "../README.md#ml-and-ai-a-second-tool-chain",
 }
 
 STAGE_GUIDE = {
@@ -82,7 +103,6 @@ PLAIN = {
     "Curated": "Joined, deduplicated, modelled, and trusted enough to publish.",
     "Data Contracts Enforcement": "Fail loudly, at the producer, when the promise is broken.",
     "Data Enrichment": "Add context from other data before anyone uses it.",
-    "Data Exchange": "A governed hand-off of data to another organisation.",
     "Data Lineage": "A map of where data came from and what it feeds.",
     "Data Marts": "A small store built for one team's questions.",
     "Data Product Governance": "Who owns a product, and what it promises.",
@@ -90,10 +110,9 @@ PLAIN = {
     "Data Scientists": "People who build models and run experiments.",
     "Data Transformation": "Reshape data: clean it, join it, aggregate it.",
     "Data Validation": "Check data meets its rules before anyone relies on it.",
-    "Data Virtualization": "A query layer that hides where the data physically sits.",
     "Database Connectivity (JDBC/ODBC)": "The standard way to open a database connection.",
     "Databases": "Where applications keep their records of truth.",
-    "Embedded Analytics (in-app)": "Charts shown inside another product's screens.",
+    "Embedded Analytics": "Charts shown inside another product's screens.",
     "Enterprise Catalog": "The index of what data exists, and where.",
     "Event Processing": "React to a single event while it is in flight.",
     "Event Streaming": "A durable log of events that many readers can consume.",
@@ -103,7 +122,6 @@ PLAIN = {
     "File Transfer (FTP/SFTP)": "Move files over a secure file protocol.",
     "Files & Documents": "Spreadsheets, PDFs, exports and shared drives.",
     "Data Products": "A packaged, documented, supported dataset with a promise attached.",
-    "GraphQL APIs": "A query interface where the client asks for exactly the fields it wants.",
     "Lifecycle, Retention & Deletion": "How long data is kept, and how it is really removed.",
     "Messages & Events": "Signals applications send each other as things happen.",
     "Metric Models": "One agreed definition per number, computed in one place.",
@@ -117,8 +135,10 @@ PLAIN = {
     "Publish & Subscribe": "One publisher, many subscribers, decoupled in time.",
     "Published Datasets": "A dataset released, deliberately, for others to consume.",
     "Raw": "The data exactly as it arrived, untouched.",
-    "Log-Based Replication": "Keep a running copy of another system by reading its log.",
-    "REST APIs": "A simple request-and-response interface for applications.",
+    "REST & GraphQL APIs": "Request-and-response interfaces for applications, SQL-shaped or field-shaped.",
+    "Activation & Reverse ETL": "Pushing governed results back into the systems that run the business.",
+    "Entity Resolution": "Deciding that three records are the same customer, once, everywhere.",
+    "Request/Response": "Pull one answer per request, when the caller asks.",
     "SaaS Applications": "Cloud tools: a hosted CRM, billing or support system.",
     "Secure Data Sharing": "Grant access inside your own boundary, without exporting a file.",
     "Semantic Models": "Business-friendly definitions sitting over physical tables.",
@@ -137,7 +157,6 @@ PLAIN = {
     "Data Masking & Tokenization": "Showing a redacted value instead of the real one.",
     "Data Privacy": "Limiting what personal data is collected, used and kept.",
     "IoT Devices": "Sensors and machines reporting their own state.",
-    "Dedicated Private Connectivity": "A private circuit to a partner, not the public internet.",
     "Micro-batch": "Small batches every few seconds, a step short of full streaming.",
     "Schema Evolution": "Handling a source that changes shape without breaking what is downstream.",
     "Serving Views": "Views and stored query results built for consumers, not new source records.",
@@ -197,7 +216,8 @@ WHY = {
     "compliance-retention": [
         "It turns a policy sentence into a pipeline: keep records readable for years, then prove they are gone.",
         "It is the only flow where deletion is a feature rather than an accident. Auditors ask for evidence, not assurances.",
-        "It exercises the least-used box in the overview, `Archive & Retention`, which until now was an untested claim.",
+        "It exercises the least-used box in the inventory, `Lifecycle, Retention & "
+        "Deletion`, which until now was an untested claim.",
     ],
 }
 
@@ -208,14 +228,15 @@ PROSE = {
               "the three storage zones, and publish a governed financial data product. "
               "It is the smallest flow that still exercises the whole platform, which is "
               "why it is the first example."),
-        unused=["Streaming", "CDC & Replication", "Event Processing", "GraphQL APIs",
-                "IoT Devices", "Public Data", "External Consumers"],
+        unused=["Streaming", "CDC & Replication", "Event Processing",
+                "REST & GraphQL APIs", "IoT Devices", "Third-Party Data", "Partners"],
         notes=[
             "Batch transfer and JDBC connectivity are enough; no streaming path is needed.",
             "Standardized is where ERP and CRM customer and cost centres are conformed, so "
             "the financial numbers reconcile across systems.",
-            "Contract Policies and Data Quality sit on the path because the numbers are "
-            "published outside the platform, where they cannot be corrected silently.",
+            "Data Contracts Enforcement and Data Quality sit on the path because the "
+            "numbers are published outside the platform, where they cannot be corrected "
+            "silently.",
         ],
     ),
     "customer-360": dict(
@@ -225,7 +246,7 @@ PROSE = {
               "embedded product inside operational applications. Correctness within "
               "minutes matters more than completeness within a day."),
         unused=["Batch Transfer", "Micro-batch", "File Transfer", "SQL Access",
-                "Business Users", "External Consumers"],
+                "Business Users", "Partners"],
         notes=[
             "Streaming and CDC replace batch transfer; the storage zones stay the same, "
             "which is the point of keeping ingestion separate from storage.",
@@ -242,10 +263,11 @@ PROSE = {
               "where this reference architecture stops."),
         diagram=("[ML and AI view](../diagrams/mlAiOverview.png) — the tool chain that "
                  "the capabilities below belong to."),
-        unused=["Streaming", "CDC & Replication", "Stream Processing", "GraphQL APIs",
-                "Semantic Models", "Business Users", "Data Products"],
+        unused=["Streaming", "CDC & Replication", "Stream Processing",
+                "REST & GraphQL APIs", "Semantic Models", "Business Users",
+                "Data Products"],
         notes=[
-            "Unstructured Data and Files & Documents are on the path; a model does not only "
+            "Files & Documents is on the path, not only tables: a model does not only "
             "read tables.",
             "Schema Evolution and Data Validation matter more here than in BI: a silent "
             "column change becomes a silently wrong model.",
@@ -255,9 +277,9 @@ PROSE = {
             "job reading governed datasets through SQL Access, which is a different publish "
             "mode, not a lesser one.",
         ],
-        followup=("The flow leaves the six data stages at SQL Access and continues in the "
-                  "ML and AI band of the inventory. That band is drawn in full, with the "
-                  "connections between the boxes, in the "
+        followup=("The flow leaves the six data stages at SQL Access. The tool chain it "
+                  "feeds, from feature store to drift, is not a band in the inventory: "
+                  "it is drawn in full, with the connections between the boxes, in the "
                   "[ML and AI view](../diagrams/mlAiOverview.png)."),
     ),
     "federated-reporting": dict(
@@ -384,19 +406,17 @@ def page_text(slug):
 
     cap_rows = []
     for n, card in enumerate(e["detailed"], 1):
-        x, y = coords[card]
-        pl = plane(x, y)
         name = card.split("#")[0]
+        pl = PLANE_OF[name]
         cap_rows.append(f"| {n} | {name} | [{pl}]({GUIDE[pl]}) | {PLAIN[name]} |")
 
     body = [f"# {p['title']}", "", p["lead"], ""]
     if "diagram" in p:
         body += [f"See also: {p['diagram']}", ""]
-    body += [f"![{p['title']}, six stages](img/{slug}-overview.png)", "",
-             "## Why this flow is in the catalogue", ""]
+    body += ["## Why this flow is in the catalogue", ""]
     body += [f"- {w}" for w in WHY[slug]]
     body += ["", "## Stages", "",
-             "| Step | Stage | Box | Guide chapter |",
+             "| Step | Stage | What it uses | Guide chapter |",
              "| --- | --- | --- | --- |", *stage_rows, "",
              f"![{p['title']}, capability inventory](img/{slug}-inventory.png)", "",
              "## Capabilities", "",
@@ -433,17 +453,16 @@ def index_text():
     rows = matrix_rows()
     return f"""# Worked Flows
 
-Nine flows traced end to end through the architecture at both altitudes. The point is not
-the diagrams on their own; it is that the same flow lands on the same boxes twice, once
-at stage level and once at capability level.
+Nine flows traced end to end through the inventory. Each page lists the stages a flow
+uses and then the capabilities behind them, so the same flow lands on the same boxes
+twice: once at stage level and once at capability level.
 
 | Image | What it shows |
 | --- | --- |
-| `*-overview.png` | which of the six stages the flow touches |
-| `*-inventory.png` | which capabilities it uses |
+| `*-inventory.png` | which capabilities the flow uses, highlighted on the inventory |
 
-Teal means on the path, with a step number. Faded means the capability exists in the
-reference architecture but this flow does not use it.
+Teal means on the path. Faded means the capability exists in the inventory but this
+flow does not use it.
 
 ## The flows
 
@@ -473,24 +492,27 @@ in a data product, the diagram would be describing a choke point instead of a ch
 An em dash in the matrix is a stage the flow genuinely skips, not a gap in the
 documentation. The federated flow stores nothing, which is the whole point of it.
 
-## Why the split into two altitudes
+## Why one picture and a separate ML view
 
 This follows the shape of the reference architectures published by
 [a16z](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/). They
 publish one unified stack, plus a separate machine learning stack, because the ML tool
-chain is complex and increasingly independent. We keep the same idea with two altitudes
-instead of two stacks: one picture to agree on the shape of the pipeline, one to plan the
-work inside each stage, and worked flows to prove both agree.
+chain is complex and increasingly independent. We keep the ML stack separate and draw the
+data platform once: stages on the surface, capabilities inside them, and a worked flow per
+page that lands on both. One picture to agree on, and the flows to prove it holds.
 
 ## ML and AI coverage
 
-The inventory models the ML tool chain as a fifth band: feature store, experiment
-tracking, model registry, model serving, vector index, and evaluation and drift. The
-[ML and AI view](../diagrams/mlAiOverview.png) draws how those boxes connect, which the
-band cannot show. Embedding generation and retrieval pipelines are the thinnest part of
-this coverage; the a16z
-[machine learning reference architecture](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/)
-is the better source there.
+The ML tool chain is not a band in the inventory: feature store, experiment
+tracking, model registry, model serving and drift detection are drawn as their
+own view, where the connections between them are visible. The
+[ML and AI view](../diagrams/mlAiOverview.png) is that view, and the inventory
+stops at the governed zones it reads from. Retrieval and generation have a view
+of their own: the [LLM and retrieval view](../diagrams/llmRetrieval.png) draws
+chunking, embeddings, the vector index, context assembly and evaluation. Prompt
+construction and agent design are still thin here; the a16z
+[LLM application architecture](https://a16z.com/emerging-architectures-for-llm-applications/)
+is the better source for that.
 """
 CHAPTERS = {
     "01": ("guide/01-data-sources.md", "Data Sources"),
@@ -514,7 +536,7 @@ def guide_flows(chapter):
     scored = []
     for slug in ORDER:
         hits = sum(1 for c in bd.EXAMPLES[slug]["detailed"]
-                   if plane(*coords[c]) == target)
+                   if PLANE_OF[c.split("#")[0]] == target)
         if hits:
             scored.append((hits, slug))
     scored.sort(key=lambda t: (-t[0], ORDER.index(t[1])))

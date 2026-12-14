@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the overview diagram and the highlighted worked-flow variants."""
+"""Build the tool-chain views and the highlighted worked-flow inventories."""
 import html
 import re
 from pathlib import Path
@@ -83,11 +83,8 @@ COLS = [
 ]
 
 CHIPS = [
-    ("METADATA & KNOWLEDGE", "catalog · lineage · glossary", ACCENT),
-    ("GOVERNANCE & TRUST", "quality · privacy · security", INK),
-    ("CONTROL PLANE", "access · cost · orchestration", ACCENT),
-    ("PLATFORM ENGINEERING", "CI/CD · IaC · observability", INK),
-    ("ML & AI", "features · registry · drift", ACCENT),
+    ("GOVERNANCE & METADATA", "catalog · lineage · quality · privacy", "#3B5BDB"),
+    ("PLATFORM & CONTROL", "access · contracts · orchestration · CI/CD", "#343A40"),
 ]
 
 CELL = {name: (i, row) for i, (_, cards) in enumerate(COLS)
@@ -124,8 +121,8 @@ def left_block(x, y, h, r, width):
 
 
 def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
-               highlight=None, cells=(), chips=None):
-    """Render a stage grid. Used for the overview and for the ML and AI view."""
+               chips=None, head=ACCENT, wash=PANEL):
+    """Render a stage grid. Used for the ML and AI view."""
     chips = CHIPS if chips is None else chips
     n = len(cols)
     rows = max(len(cards) for _, cards in cols)
@@ -133,7 +130,6 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
     ph = HEADER_H + CARD_TOP + (rows - 1) * PITCH + CARD_H + 22
     band = PY + ph + 36
     h = band + 186
-    on_path = set(cells)
 
     out = []
     add = out.append
@@ -148,7 +144,7 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
     add(text(M, 56, title, MONO, 34, weight=600, anchor="start", spacing=0.4))
     add(f'<rect x="{M}" y="76" width="{w - 2 * M}" height="3" rx="1.5" '
         f'fill="{ACCENT}"/>')
-    add(text(M, 108, subtitle, MONO, 17, fill=MUTED if highlight is None else ACCENT,
+    add(text(M, 108, subtitle, MONO, 17, fill=MUTED,
              weight=600, anchor="start", spacing=1.2))
     add(text(w - M, 108, right_note, MONO, 15, fill=MUTED, weight=600,
              anchor="end", spacing=1.1))
@@ -156,8 +152,8 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
     for i, (label, cards) in enumerate(cols):
         x = panel_x(i)
         add(f'<rect x="{x}" y="{PY}" width="{PW}" height="{ph}" rx="12" ry="12" '
-            f'fill="{PANEL}" stroke="{PANEL_STROKE}" stroke-width="1.8"/>')
-        add(f'<path d="{rounded_header(x, PY, PW, HEADER_H, 12)}" fill="{ACCENT}"/>')
+            f'fill="{wash}" stroke="{PANEL_STROKE}" stroke-width="1.8"/>')
+        add(f'<path d="{rounded_header(x, PY, PW, HEADER_H, 12)}" fill="{head}"/>')
         add(text(x + PW / 2, PY + 34, label, MONO, 23, fill="#FFFFFF",
                  weight=600, spacing=1.4))
 
@@ -165,25 +161,12 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
             cy = card_y(row)
             cx = x + CARD_PAD
             cw = PW - 2 * CARD_PAD
-            lit = (i, row) in on_path
-            faded = highlight is not None and not lit
-            dimattr = ' opacity="%s"' % DIM if faded else ""
             add(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{CARD_H}" rx="6" '
-                f'ry="6" fill="{HILITE if lit else CARD}" '
-                f'stroke="{ACCENT if lit else CARD_STROKE}" '
-                f'stroke-width="{2.4 if lit else 1.3}"{dimattr}/>')
-            if lit:
-                step = cells.index((i, row)) + 1
-                add(f'<circle cx="{cx + 22}" cy="{cy + CARD_H / 2}" r="11" '
-                    f'fill="{ACCENT}"/>')
-                add(f'<text x="{cx + 22}" y="{cy + CARD_H / 2 + 4.5}" '
-                    f'font-family="{MONO}" font-size="13" fill="#FFFFFF" '
-                    f'font-weight="700" text-anchor="middle" '
-                    f'letter-spacing="0">{step}</text>')
+                f'ry="6" fill="{CARD}" stroke="{CARD_STROKE}" '
+                f'stroke-width="1.3"/>')
             add(f'<text x="{x + PW / 2}" y="{cy + 35}" font-family="{SANS}" '
-                f'font-size="22" fill="{INK}" font-weight="{700 if lit else 500}" '
-                f'text-anchor="middle" letter-spacing="0"'
-                f'{dimattr}>{esc(card)}</text>')
+                f'font-size="22" fill="{INK}" font-weight="500" '
+                f'text-anchor="middle" letter-spacing="0">{esc(card)}</text>')
 
     for i in range(n - 1):
         cx = panel_x(i) + PW + GAP / 2
@@ -192,7 +175,7 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
             f'fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" '
             f'stroke-linejoin="round"/>')
 
-    add(text(M, band, "CROSS-CUTTING PLANES  ·  APPLIES TO EVERY STAGE",
+    add(text(M, band, "CROSS-CUTTING BANDS  ·  APPLY TO EVERY STAGE",
              MONO, 17, fill=MUTED, weight=600, anchor="start", spacing=1.2))
 
     chip_w = (w - 2 * M - (len(chips) - 1) * 24) / len(chips)
@@ -227,23 +210,6 @@ def build_grid(cols, *, title, subtitle, right_note, footnote, footnote_right,
 
     add("</svg>")
     return "\n".join(out) + "\n"
-
-
-def build_overview(highlight=None, title=None):
-    """highlight: list of card names, in flow order; None renders the neutral view."""
-    cells = [CELL[n] for n in (highlight or [])]
-    if highlight is None:
-        subtitle = "SIX STAGES. ONE RESPONSIBILITY EACH. EVERY BOX IS OPTIONAL."
-        right_note = "WORKED FLOWS IN examples/"
-    else:
-        subtitle = "WORKED FLOW  ·  " + title
-        right_note = "TEAL CARDS PARTICIPATE  ·  FADED CARDS DO NOT"
-    return build_grid(
-        COLS, title="ENTERPRISE DATA PLATFORM  ·  ARCHITECTURE OVERVIEW",
-        subtitle=subtitle, right_note=right_note, highlight=highlight, cells=cells,
-        footnote="Not every dataset crosses every stage; each flow uses a subset "
-                 "of these boxes.",
-        footnote_right="CAPABILITY-LEVEL DETAIL IN THE REFERENCE DIAGRAM")
 
 
 ML_COLS = [
@@ -282,12 +248,56 @@ ML_COLS = [
 
 def build_ml_view():
     return build_grid(
-        ML_COLS, title="ENTERPRISE DATA PLATFORM  ·  ML AND AI",
+        ML_COLS, title="DATA PLATFORM  ·  ML AND AI",
         subtitle="FIVE STAGES OF THE MODEL TOOL CHAIN. EVERY BOX IS OPTIONAL.",
         right_note="WORKED FLOW IN examples/",
-        footnote="These capabilities live in the ML and AI band of the "
-                 "capability inventory.",
-        footnote_right="INPUTS COME FROM THE GOVERNED ZONES")
+        footnote="The tool chain reads the governed zones and then goes its own way.",
+        footnote_right="INPUTS COME FROM THE GOVERNED ZONES",
+        head="#9C36B5", wash="#F3E8F7")
+
+
+LLM_COLS = [
+    ("1 · CONTENT", [
+        "Documents & Files",
+        "Governed Datasets",
+        "Event Streams",
+        "Human Feedback",
+    ]),
+    ("2 · PREPARE", [
+        "Chunking & Parsing",
+        "Embedding Models",
+        "Metadata Enrichment",
+        "Index Refresh",
+    ]),
+    ("3 · RETRIEVE", [
+        "Vector Index",
+        "Keyword Search",
+        "Hybrid Ranking",
+        "Access Filters",
+    ]),
+    ("4 · GENERATE", [
+        "Context Assembly",
+        "Prompt Orchestration",
+        "Model Endpoint",
+        "Guardrails",
+    ]),
+    ("5 · OPERATE", [
+        "Evaluation",
+        "Observability",
+        "Cost & Latency",
+        "Feedback Loop",
+    ]),
+]
+
+
+def build_llm_view():
+    return build_grid(
+        LLM_COLS, title="DATA PLATFORM  ·  LLM AND RETRIEVAL",
+        subtitle="FIVE STAGES OF THE RETRIEVAL AND GENERATION CHAIN. EVERY BOX IS OPTIONAL.",
+        right_note="READS THE GOVERNED ZONES",
+        footnote="Retrieval and generation sit beside the model tool chain, not inside it.",
+        footnote_right="CONTEXT COMES FROM THE GOVERNED ZONES",
+        head="#0B7285", wash="#E3F2F4")
 
 
 # ---------------------------------------------------------------- detailed view
@@ -423,7 +433,8 @@ EXAMPLES = {
             "Business Metrics & KPIs", "Data Products",
             "Analysts", "Business Users", "Analytics & Reporting",
             "Enterprise Catalog", "Data Lineage", "Data Quality",
-            "Contract Policies", "Access Management", "Workflow & Orchestration",
+            "Data Contracts Enforcement", "Access Management",
+            "Workflow & Orchestration",
             "CI/CD & DevOps", "Observability & Monitoring",
         ],
     },
@@ -437,10 +448,12 @@ EXAMPLES = {
             "SaaS Applications", "Applications", "Messages & Events",
             "Streaming", "CDC (Change Data Capture)", "Event Streaming",
             "Raw", "Standardized", "Curated",
-            "Stream Processing", "Data Enrichment", "Data Validation",
-            "Published Datasets", "Data Products", "REST APIs", "Semantic Models",
+            "Stream Processing", "Entity Resolution", "Data Enrichment",
+            "Data Validation",
+            "Published Datasets", "Data Products", "REST & GraphQL APIs",
+            "Semantic Models",
             "Business Definitions", "Data Scientists", "Application Teams",
-            "Operational Applications", "Embedded Analytics (in-app)",
+            "Operational Applications", "Embedded Analytics",
             "Enterprise Catalog", "Data Lineage", "Data Quality",
             "Data Contracts Enforcement", "Access Management",
             "Workflow & Orchestration", "Observability & Monitoring",
@@ -457,8 +470,6 @@ EXAMPLES = {
             "File Transfer (FTP/SFTP)", "Raw", "Standardized", "Curated",
             "Batch Processing", "Data Transformation", "Data Enrichment",
             "Data Validation", "Published Datasets", "SQL Access",
-            "Feature Store", "Experiment Tracking", "Model Registry",
-            "Model Serving", "Evaluation & Drift",
             "Data Scientists", "ML Engineers", "Advanced Analytics & Data Science",
             "Enterprise Catalog", "Data Lineage", "Data Quality",
             "Workflow & Orchestration", "Observability & Monitoring",
@@ -471,9 +482,10 @@ EXAMPLES = {
         "overview": ["Public & Third-Party", "APIs & Connectors", "Data Validation",
                      "Federated Data Access", "Analysts"],
         "detailed": [
-            "Third-Party Data", "External Databases", "External Files", "APIs#0",
-            "Database Connectivity (JDBC/ODBC)", "Data Validation",
-            "Data Virtualization", "Federated Data Access", "Analysts",
+            "Third-Party Data", "External Databases", "External Files",
+            "Database Connectivity (JDBC/ODBC)", "Request/Response",
+            "Data Validation",
+            "Federated Data Access", "Analysts",
             "Business Users", "Enterprise Catalog", "Data Lineage", "Data Quality",
             "Access Management",
         ],
@@ -485,9 +497,10 @@ EXAMPLES = {
                      "REST & GraphQL APIs", "Applications & Embedded"],
         "detailed": [
             "Messages & Events", "Streaming Data", "Streaming", "Event Streaming",
-            "Publish & Subscribe", "Curated", "Stream Processing", "Event Processing",
-            "Data Enrichment", "REST APIs", "GraphQL APIs", "Application Teams",
-            "Operational Applications", "Embedded Analytics (in-app)",
+            "Publish & Subscribe", "Curated", "Stream Processing",
+            "Event Processing", "Data Enrichment", "REST & GraphQL APIs",
+            "Application Teams",
+            "Operational Applications", "Embedded Analytics",
             "Data Contracts Enforcement", "Observability & Monitoring",
             "Workflow & Orchestration",
         ],
@@ -500,12 +513,12 @@ EXAMPLES = {
                      "Partners & External"],
         "detailed": [
             "Databases", "Applications", "CDC (Change Data Capture)",
-            "Log-Based Replication", "Dedicated Private Connectivity", "Raw",
+            "Private Service Connectivity", "Raw",
             "Standardized",
             "Data Validation",
-            "Data Enrichment", "Secure Data Sharing", "Data Exchange",
-            "Business Definitions", "Partner Applications", "Partners",
-            "Contract Policies", "Data Product Governance", "Policy as Code",
+            "Data Enrichment", "Secure Data Sharing",
+            "Business Definitions", "Partners",
+            "Data Contracts Enforcement", "Policy as Code",
             "Access Management", "Lifecycle, Retention & Deletion",
             "Audit & Compliance Reporting",
         ],
@@ -518,9 +531,10 @@ EXAMPLES = {
         "detailed": [
             "Databases", "Applications", "Batch",
             "Database Connectivity (JDBC/ODBC)", "Raw", "Data Validation",
-            "Published Datasets", "SQL Access", "Partners", "External Consumers",
-            "Enterprise Catalog", "Data Lineage", "Data Classification", "Data Quality",
-            "Contract Policies", "Lifecycle, Retention & Deletion", "Policy as Code",
+            "Published Datasets", "SQL Access", "Partners",
+            "Enterprise Catalog", "Data Lineage", "Data Quality",
+            "Data Contracts Enforcement", "Lifecycle, Retention & Deletion",
+            "Policy as Code",
             "Audit & Compliance Reporting", "Access Management",
             "Workflow & Orchestration",
         ],
@@ -534,10 +548,10 @@ EXAMPLES = {
                      "Business Users"],
         "detailed": [
             "Databases", "Applications", "CDC (Change Data Capture)",
-            "Log-Based Replication", "Raw", "Standardized", "Curated",
+            "Raw", "Standardized", "Curated",
             "Serving Views",
             "Data Transformation", "Materialized Views", "Semantic Models",
-            "Metric Models", "Business Metrics & KPIs", "Semantic Query APIs",
+            "Metric Models", "Business Metrics & KPIs",
             "Analysts", "Business Users", "Self-Service Analytics",
             "Enterprise Catalog", "Data Lineage", "Data Quality",
             "Access Management", "Workflow & Orchestration",
@@ -551,9 +565,10 @@ EXAMPLES = {
                      "Stream Processing", "Schema Evolution", "REST & GraphQL APIs",
                      "Operational Applications"],
         "detailed": [
-            "IoT Devices#0", "Messages & Events", "Micro-batch", "Raw", "Curated",
-            "Stream Processing", "Schema Evolution", "Data Validation", "REST APIs",
-            "Operational Applications", "Downstream Systems",
+            "IoT Devices", "Messages & Events", "Micro-batch", "Raw", "Curated",
+            "Stream Processing", "Schema Evolution", "Data Validation",
+            "REST & GraphQL APIs",
+            "Operational Applications",
             "Data Contracts Enforcement", "Observability & Monitoring",
             "Workflow & Orchestration",
         ],
@@ -562,11 +577,9 @@ EXAMPLES = {
 
 def build_all():
     """Return every generated SVG as {relative path: text}."""
-    out = {"diagrams/dataArchitectureOverview.svg": build_overview(),
-           "diagrams/mlAiOverview.svg": build_ml_view()}
+    out = {"diagrams/mlAiOverview.svg": build_ml_view(),
+           "diagrams/llmRetrieval.svg": build_llm_view()}
     for slug, spec in EXAMPLES.items():
-        out[f"examples/img/{slug}-overview.svg"] = build_overview(
-            spec["overview"], spec["title"])
         out[f"examples/img/{slug}-inventory.svg"] = render_detailed(
             spec["detailed"])
     return out

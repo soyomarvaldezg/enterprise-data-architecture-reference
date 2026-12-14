@@ -2,8 +2,6 @@
 
 A batch flow. Two operational systems land once a night, conform through the three storage zones, and publish a governed financial data product. It is the smallest flow that still exercises the whole platform, which is why it is the first example.
 
-![Finance reporting from an ERP and CRM, six stages](img/finance-reporting-overview.png)
-
 ## Why this flow is in the catalogue
 
 - It is the flow almost every organisation already runs, so it is the honest baseline: if this one is hard, nothing else will be easy.
@@ -12,7 +10,7 @@ A batch flow. Two operational systems land once a night, conform through the thr
 
 ## Stages
 
-| Step | Stage | Box | Guide chapter |
+| Step | Stage | What it uses | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | Internal Systems | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Batch Transfer | [Integration](../guide/02-integration-plane.md) |
@@ -52,7 +50,7 @@ A batch flow. Two operational systems land once a night, conform through the thr
 | 21 | Enterprise Catalog | [Metadata & Knowledge](../guide/07-metadata-knowledge.md) | The index of what data exists, and where. |
 | 22 | Data Lineage | [Metadata & Knowledge](../guide/07-metadata-knowledge.md) | A map of where data came from and what it feeds. |
 | 23 | Data Quality | [Governance & Trust](../guide/08-governance-trust.md) | Checks that data is correct, complete and on time. |
-| 24 | Contract Policies | [Governance & Trust](../guide/08-governance-trust.md) | Agreed rules about what a dataset will contain. |
+| 24 | Data Contracts Enforcement | [Control Plane](../guide/09-control-plane.md) | Fail loudly, at the producer, when the promise is broken. |
 | 25 | Access Management | [Control Plane](../guide/09-control-plane.md) | Who is allowed to read what. |
 | 26 | Workflow & Orchestration | [Control Plane](../guide/09-control-plane.md) | Deciding what runs when, in what order, and what to do on failure. |
 | 27 | CI/CD & DevOps | [Platform Engineering](../guide/10-platform-engineering.md) | Ship platform changes safely, the same way every time. |
@@ -60,13 +58,13 @@ A batch flow. Two operational systems land once a night, conform through the thr
 
 ## Not used by this flow
 
-Not a judgement: these capabilities are simply not on the path. Streaming, CDC & Replication, Event Processing, GraphQL APIs, IoT Devices, Public Data, External Consumers.
+Not a judgement: these capabilities are simply not on the path. Streaming, CDC & Replication, Event Processing, REST & GraphQL APIs, IoT Devices, Third-Party Data, Partners.
 
 ## Notes
 
 - Batch transfer and JDBC connectivity are enough; no streaming path is needed.
 - Standardized is where ERP and CRM customer and cost centres are conformed, so the financial numbers reconcile across systems.
-- Contract Policies and Data Quality sit on the path because the numbers are published outside the platform, where they cannot be corrected silently.
+- Data Contracts Enforcement and Data Quality sit on the path because the numbers are published outside the platform, where they cannot be corrected silently.
 
 ---
 

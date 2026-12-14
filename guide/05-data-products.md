@@ -1,4 +1,4 @@
-# 5. Business Data Products
+# 5. Data Products
 
 ## In Plain Language
 

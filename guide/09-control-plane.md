@@ -1,4 +1,4 @@
-# 9. Control Plane: Policy & Management
+# 9. Control Plane
 
 ## In Plain Language
 
@@ -130,9 +130,9 @@ Getting the control plane right means:
 
 ## Worked Flows That Use This Stage
 
-- [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
 - [Finance reporting from an ERP and CRM](../examples/finance-reporting.md) — batch, ERP and CRM, published as a governed data product.
-- [Real-time alerts from event streams](../examples/realtime-alerts.md) — events processed in flight, pushed back as REST calls.
+- [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
+- [Retention and audit](../examples/compliance-retention.md) — kept for years, provable, then deleted.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.
 

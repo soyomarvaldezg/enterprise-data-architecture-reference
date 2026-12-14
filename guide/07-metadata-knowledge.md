@@ -1,4 +1,4 @@
-# 7. Metadata & Knowledge Plane
+# 7. Metadata & Knowledge
 
 ## In Plain Language
 
@@ -118,9 +118,9 @@ Getting metadata right means:
 
 ## Worked Flows That Use This Stage
 
-- [Retention and audit](../examples/compliance-retention.md) — kept for years, provable, then deleted.
 - [Finance reporting from an ERP and CRM](../examples/finance-reporting.md) — batch, ERP and CRM, published as a governed data product.
 - [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
+- [ML and AI features from governed data](../examples/ml-and-ai.md) — batch features for models, stopping where the reference stops.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.
 

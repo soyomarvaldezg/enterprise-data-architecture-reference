@@ -103,9 +103,9 @@ A senior architecture principle: **every source should have a minimum contract**
 
 ## Worked Flows That Use This Stage
 
-- [Federated reporting without copying data](../examples/federated-reporting.md) — query in place, nothing landed.
 - [Customer 360 from operational systems](../examples/customer-360.md) — streaming, one identity per customer, served inside an app.
 - [ML and AI features from governed data](../examples/ml-and-ai.md) — batch features for models, stopping where the reference stops.
+- [Federated reporting without copying data](../examples/federated-reporting.md) — query in place, nothing landed.
 
 See [Worked Flows](../examples/README.md) for the full catalogue.
 

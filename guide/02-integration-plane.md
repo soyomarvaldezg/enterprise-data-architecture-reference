@@ -1,4 +1,4 @@
-# 2. Data Integration Plane
+# 2. Integration Plane
 
 ## In Plain Language
 

@@ -1,16 +1,15 @@
 # Worked Flows
 
-Nine flows traced end to end through the architecture at both altitudes. The point is not
-the diagrams on their own; it is that the same flow lands on the same boxes twice, once
-at stage level and once at capability level.
+Nine flows traced end to end through the inventory. Each page lists the stages a flow
+uses and then the capabilities behind them, so the same flow lands on the same boxes
+twice: once at stage level and once at capability level.
 
 | Image | What it shows |
 | --- | --- |
-| `*-overview.png` | which of the six stages the flow touches |
-| `*-inventory.png` | which capabilities it uses |
+| `*-inventory.png` | which capabilities the flow uses, highlighted on the inventory |
 
-Teal means on the path, with a step number. Faded means the capability exists in the
-reference architecture but this flow does not use it.
+Teal means on the path. Faded means the capability exists in the inventory but this
+flow does not use it.
 
 ## The flows
 
@@ -48,21 +47,24 @@ in a data product, the diagram would be describing a choke point instead of a ch
 An em dash in the matrix is a stage the flow genuinely skips, not a gap in the
 documentation. The federated flow stores nothing, which is the whole point of it.
 
-## Why the split into two altitudes
+## Why one picture and a separate ML view
 
 This follows the shape of the reference architectures published by
 [a16z](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/). They
 publish one unified stack, plus a separate machine learning stack, because the ML tool
-chain is complex and increasingly independent. We keep the same idea with two altitudes
-instead of two stacks: one picture to agree on the shape of the pipeline, one to plan the
-work inside each stage, and worked flows to prove both agree.
+chain is complex and increasingly independent. We keep the ML stack separate and draw the
+data platform once: stages on the surface, capabilities inside them, and a worked flow per
+page that lands on both. One picture to agree on, and the flows to prove it holds.
 
 ## ML and AI coverage
 
-The inventory models the ML tool chain as a fifth band: feature store, experiment
-tracking, model registry, model serving, vector index, and evaluation and drift. The
-[ML and AI view](../diagrams/mlAiOverview.png) draws how those boxes connect, which the
-band cannot show. Embedding generation and retrieval pipelines are the thinnest part of
-this coverage; the a16z
-[machine learning reference architecture](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/)
-is the better source there.
+The ML tool chain is not a band in the inventory: feature store, experiment
+tracking, model registry, model serving and drift detection are drawn as their
+own view, where the connections between them are visible. The
+[ML and AI view](../diagrams/mlAiOverview.png) is that view, and the inventory
+stops at the governed zones it reads from. Retrieval and generation have a view
+of their own: the [LLM and retrieval view](../diagrams/llmRetrieval.png) draws
+chunking, embeddings, the vector index, context assembly and evaluation. Prompt
+construction and agent design are still thin here; the a16z
+[LLM application architecture](https://a16z.com/emerging-architectures-for-llm-applications/)
+is the better source for that.

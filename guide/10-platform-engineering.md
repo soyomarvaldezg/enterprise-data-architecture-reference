@@ -1,4 +1,4 @@
-# 10. Platform Engineering & Developer Experience
+# 10. Platform Engineering
 
 ## In Plain Language
 

@@ -1,4 +1,4 @@
-# Enterprise Data Platform Reference Architecture
+# Data Platform Reference Architecture
 
 ## A Technology-Agnostic Conceptual Blueprint
 
@@ -22,58 +22,64 @@ Not every dataset is expected to pass through every logical zone. The appropriat
 
 ## The Big Picture
 
-Three views: the stages, the capabilities inside them, and a second tool chain for machine learning.
+One picture for the data platform, and two tool-chain views beside it: machine learning, and LLM retrieval.
 
-### Overview: the stages and the flow
+### The inventory: every capability
 
-![Enterprise Data Platform stages](diagrams/dataArchitectureOverview.png)
+![Data Platform Reference Architecture](diagrams/dataArchitectureReference.png)
 
-The overview answers one question: **what are the stages, in what order, and how does data move through them?** Six stages, one concern each, using the same vocabulary as the detailed diagram below. Every box is optional.
+One picture, read left to right: five stage columns and two cross-cutting bands beneath them. It answers both questions at once — **what are the stages, in what order data moves through them, and what has to exist inside each stage.** Every box is optional, and it is deliberately the core set: one box per responsibility rather than one per product feature, with the guide chapters still explaining the longer tail, including the variants the poster folds into a single box.
 
-| Stage | Where it sits in the detailed view | Guide |
+| Stage | Where it sits in the inventory | Guide |
 | --- | --- | --- |
 | 1 · Sources | Data Sources | [Data Sources](guide/01-data-sources.md) |
 | 2 · Integration | Integration Plane | [Integration Plane](guide/02-integration-plane.md) |
 | 3 · Storage | STORAGE & PROCESSING: Storage · Logical Zones | [Enterprise Platform](guide/03-enterprise-platform.md) |
 | 4 · Processing | STORAGE & PROCESSING: Processing · Services | [Enterprise Platform](guide/03-enterprise-platform.md) |
-| 5 · Serving | Serving & Data Products, Access Services | [Serving & Access](guide/04-serving-access.md), [Data Products](guide/05-data-products.md) |
-| 6 · Consumption | Data Consumption | [Consumption](guide/06-consumption.md) |
+| 5 · Serving | Serving & Data Products: Business Semantics, Context & Semantic Services, Access Services | [Serving & Access](guide/04-serving-access.md), [Data Products](guide/05-data-products.md) |
+| 6 · Consumption | Data Consumption: Consumers & Channels, Applications, Consumption Patterns | [Consumption](guide/06-consumption.md) |
 
-The five cross-cutting planes (metadata and knowledge, governance and trust, control plane, platform engineering, ML and AI) apply to every stage and are shown as a single band beneath the stages. They are expanded into their full capability lists in the guide and in the detailed inventory.
+Four cross-cutting planes are drawn beneath the stages, grouped into **two bands**: governance & metadata, and platform & control. Metadata is how governance is made real, and access, contracts, orchestration and CI/CD are how the platform is run, so four separate rows only made the picture taller. The fifth plane, the ML tool chain, is not a band at all; it has [its own view](#ml-and-ai-a-second-tool-chain), as does [LLM retrieval](#llm-and-retrieval-a-third-view).
 
-Every box in the overview carries the same name as its counterpart in the detailed inventory, with two exceptions where the inventory models the same idea at a different level:
+The inventory is hand-authored, [`diagrams/dataArchitectureReference.svg`](diagrams/dataArchitectureReference.svg). The two tool-chain views and every example image are generated from [`tools/diagram_builder.py`](tools/diagram_builder.py); run `python3 -m tools.build --write` after changing it. All of them use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
 
-| Overview box | Where it lives in the inventory |
-| --- | --- |
-| Data Products | Access Services, and [chapter 5](guide/05-data-products.md) |
-| APIs & Connectors | Integration Methods: Database Connectivity, File Transfer, Data Transfer Services, Secure Connectors |
-| Archive & Retention | Lifecycle, Retention & Deletion, in the governance plane |
+### Which blueprint are you?
 
-### Detailed inventory: every capability
+[a16z](https://a16z.com/emerging-architectures-for-modern-data-infrastructure/) does not publish one best stack. It publishes three blueprints, because a small reporting team, a latency-sensitive product team and a model team need different things from the same platform. The inventory is the superset; these are the three entry points into it.
 
-![Enterprise Data Platform Reference Architecture](diagrams/dataArchitectureReference.png)
+| Blueprint | What it is for | Start with these flows |
+| --- | --- | --- |
+| Modern business intelligence | Reporting, dashboards and ad-hoc SQL, mostly batch | [Finance reporting](examples/finance-reporting.md), [Self-service BI](examples/self-service-bi.md) |
+| Multimodal data processing | Streaming, low latency, diverse data types, operational consumers | [Real-time alerts](examples/realtime-alerts.md), [IoT telemetry](examples/iot-telemetry.md), [Customer 360](examples/customer-360.md) |
+| AI and machine learning | Features, training, deployment and monitoring | [ML and AI features](examples/ml-and-ai.md), then the two tool-chain views below |
 
-The detailed diagram is the same architecture at capability level: five stages across the top and five cross-cutting planes beneath. Each box is a capability you can mark as present, partial, or missing when mapping your own platform, so gaps are visible at a glance. Use the overview to agree on the shape of the pipeline, then use this inventory to plan the work.
-
-The overview and every example image are generated from [`tools/diagram_builder.py`](tools/diagram_builder.py); run `python3 -m tools.build --write` after changing it. The detailed inventory, [`diagrams/dataArchitectureReference.svg`](diagrams/dataArchitectureReference.svg), is hand-authored. Both use DM Sans for card text and Source Code Pro for headings and labels; the PNGs above are the rendered versions.
+The same boxes serve all three. What changes is which ones you paint, and how much of the governance band you can afford to skip on day one.
 
 ### ML and AI: a second tool chain
 
-![Enterprise Data Platform ML and AI overview](diagrams/mlAiOverview.png)
+![Data Platform ML and AI overview](diagrams/mlAiOverview.png)
 
-Machine learning is not another stage of the data pipeline. It reads from the same governed zones and then goes its own way: features, training, deployment, monitoring. Five stages, and the same five cross-cutting planes apply to all of them.
+Machine learning is not another stage of the data pipeline. It reads from the same governed zones and then goes its own way: features, training, deployment, monitoring. Five stages, and the same cross-cutting planes apply to all of them.
 
-The same six capabilities appear as a band at the bottom of the [capability inventory](#detailed-inventory-every-capability), which is the flat list. This view is the one that shows how they connect, because a band cannot express that training reads from the feature store and serving reads from the same one. Drawing the tool chain separately also means the pipeline does not grow a column it does not need, and model serving does not have to be smuggled into a SQL box.
+The tool chain's capabilities are not a band in the [capability inventory](#the-inventory-every-capability): this view is where they are drawn, because the inventory cannot express that training reads from the feature store and serving reads from the same one. Keeping them out of the inventory also means the pipeline does not grow a column it does not need, and model serving does not have to be smuggled into a SQL box.
+
+### LLM and retrieval: a third view
+
+![Data Platform LLM and retrieval view](diagrams/llmRetrieval.png)
+
+Retrieval-augmented generation is not training, and it is not another stage of the pipeline either. It reads the governed zones, turns them into embeddings and an index, assembles context at question time, and generates an answer that has to be evaluated like any other output. Five stages: content, prepare, retrieve, generate, operate.
+
+Two things this view insists on. **Access filters travel with retrieval** — an answer built from documents the asker cannot read is a data leak with a friendly interface. And **evaluation is a stage, not an afterthought**: without it, a prompt change is a production change nobody tested.
 
 ### How to Use It
 
 Do not paint every box. Pick one real data flow, follow it left to right, and mark only the capabilities it touches. An empty box is either not applicable or a gap to plan for.
 
-Start with the overview to agree on the stages and the flow, then drop into the detailed inventory to name the capabilities along it.
+Start at the left and work across: agree on the stages first, then name the capabilities along the way.
 
-Nine flows are already traced at both altitudes in [Worked Flows](examples/README.md), chosen so that each one uses a different mix of Storage, Processing and Serving. Two publish a data product; the others serve through SQL access, APIs, federated access or a sharing grant, and one stores nothing at all. Each flow explains why it is in the catalogue, then lists its stages and capabilities, each capability with a plain-language line and a link to the guide chapter behind it.
+Nine flows are already traced through it in [Worked Flows](examples/README.md), chosen so that each one uses a different mix of Storage, Processing and Serving, and each listing the stages it touches and the capabilities behind them. Two publish a data product; the others serve through SQL access, APIs, federated access or a sharing grant, and one stores nothing at all. Each flow explains why it is in the catalogue, then lists its stages and capabilities, each capability with a plain-language line and a link to the guide chapter behind it.
 
-No single flow uses every box. The diagrams are a superset, and each pipeline takes a subset of it.
+No single flow uses every box. The inventory is a superset, and each pipeline takes a subset of it.
 
 Think of an enterprise data platform like a **city's water utility system**:
 
@@ -148,7 +154,7 @@ The shape of this repository follows the reference-architecture convention popul
 
 What is borrowed: the ordering from sources through ingestion, storage and processing to analysis, the presentation of capabilities rather than a single deployment, and the split between a unified stack and an ML stack.
 
-What is not borrowed: the capability list itself, the five cross-cutting planes, the operating model, and the worked flows. Their diagrams are market maps with vendors in every box. This one is vendor-neutral on purpose, which is why the boxes read "CDC" and "Semantic Models" instead of product names.
+What is not borrowed: the capability list itself, the two cross-cutting bands, the operating model, and the worked flows. Their diagrams are market maps with vendors in every box. This one is vendor-neutral on purpose, which is why the boxes read "CDC" and "Semantic Models" instead of product names.
 
 Where their work is the better source, this document says so. The machine learning and AI tool chain is one such area; see [ML and AI coverage](examples/README.md#ml-and-ai-coverage).
 

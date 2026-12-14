@@ -2,8 +2,6 @@
 
 A machine-generated flow. Sensors emit small records continuously, a gateway micro-batches them, and the platform turns them into signals that operations acts on. Nobody writes a report and nobody queries a table.
 
-![IoT telemetry from the factory floor, six stages](img/iot-telemetry-overview.png)
-
 ## Why this flow is in the catalogue
 
 - It makes "high volume, small records" concrete: one factory floor can outproduce every business application in the company combined.
@@ -12,7 +10,7 @@ A machine-generated flow. Sensors emit small records continuously, a gateway mic
 
 ## Stages
 
-| Step | Stage | Box | Guide chapter |
+| Step | Stage | What it uses | Guide chapter |
 | --- | --- | --- | --- |
 | 1 | Sources | IoT Devices | [Sources](../guide/01-data-sources.md) |
 | 2 | Integration | Micro-batch | [Integration](../guide/02-integration-plane.md) |
@@ -37,12 +35,11 @@ A machine-generated flow. Sensors emit small records continuously, a gateway mic
 | 6 | Stream Processing | [Enterprise Platform](../guide/03-enterprise-platform.md) | Reshape data as it flows, before it lands. |
 | 7 | Schema Evolution | [Enterprise Platform](../guide/03-enterprise-platform.md) | Handling a source that changes shape without breaking what is downstream. |
 | 8 | Data Validation | [Enterprise Platform](../guide/03-enterprise-platform.md) | Check data meets its rules before anyone relies on it. |
-| 9 | REST APIs | [Serving & Data Products](../guide/04-serving-access.md) | A simple request-and-response interface for applications. |
+| 9 | REST & GraphQL APIs | [Serving & Data Products](../guide/04-serving-access.md) | Request-and-response interfaces for applications, SQL-shaped or field-shaped. |
 | 10 | Operational Applications | [Data Consumption](../guide/06-consumption.md) | The systems running the business, now fed by the platform. |
-| 11 | Downstream Systems | [Data Consumption](../guide/06-consumption.md) | Other systems that consume the data and act on it. |
-| 12 | Data Contracts Enforcement | [Control Plane](../guide/09-control-plane.md) | Fail loudly, at the producer, when the promise is broken. |
-| 13 | Observability & Monitoring | [Platform Engineering](../guide/10-platform-engineering.md) | Noticing when something is broken, slow or late. |
-| 14 | Workflow & Orchestration | [Control Plane](../guide/09-control-plane.md) | Deciding what runs when, in what order, and what to do on failure. |
+| 11 | Data Contracts Enforcement | [Control Plane](../guide/09-control-plane.md) | Fail loudly, at the producer, when the promise is broken. |
+| 12 | Observability & Monitoring | [Platform Engineering](../guide/10-platform-engineering.md) | Noticing when something is broken, slow or late. |
+| 13 | Workflow & Orchestration | [Control Plane](../guide/09-control-plane.md) | Deciding what runs when, in what order, and what to do on failure. |
 
 ## Not used by this flow
 
